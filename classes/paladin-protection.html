@@ -350,10 +350,10 @@ function render(){
   holy:[]
  };
  const steps=rotations[spec].filter(step=>lvl>=step.level&&(step.maxLevel===undefined||lvl<=step.maxLevel));
- const renderSteps=list=>list.map((step,i)=>'<div class="rotation-step"><img loading="lazy" src="'+iconUrl(step.icon)+'" alt=""><span><strong>'+step.name+'</strong><small>'+step.note+'</small></span></div>'+(i<list.length-1?'<span class="rotation-arrow" aria-hidden="true">→</span>':'')).join("");
+ const renderSteps=list=>list.map((step,i)=>'<div class="rotation-step"><img loading="lazy" src="'+iconUrl(step.icon)+'" alt=""><span><strong>'+step.name+'</strong></span></div>'+(i<list.length-1?'<span class="rotation-arrow" aria-hidden="true">→</span>':'')).join("");
  if(spec==="protection"){
   const prep=steps.filter(step=>step.group==="prep"),cycle=steps.filter(step=>step.group==="cycle");
-  $("combatRotation").innerHTML='<div class="rotation-title">Avant le combat</div>'+(prep.length?'<div class="rotation-flow">'+renderSteps(prep)+'</div>':'<p class="muted">Aucun buff ou sceau préparatoire appris à ce niveau.</p>')+'<div class="rotation-title">Cycle de tanking · niveau '+lvl+'</div>'+(cycle.length?'<div class="rotation-flow">'+renderSteps(cycle)+'</div>':'<p class="muted">Aucun sort du cycle appris à ce niveau.</p>')+'<p class="small">Pour le premier Jugement, utilise le Sceau du Croisé ou le Sceau de sagesse si la cible survit suffisamment longtemps. Sinon, passe directement au cycle.</p>';
+  $("combatRotation").innerHTML='<div class="rotation-title">Avant le combat</div>'+(prep.length?'<div class="rotation-flow">'+renderSteps(prep)+'</div>':'<p class="muted">Aucun buff ou sceau préparatoire appris à ce niveau.</p>')+'<div class="rotation-title">Cycle de tanking · niveau '+lvl+'</div>'+(cycle.length?'<div class="rotation-flow">'+renderSteps(cycle)+'</div>':'<p class="muted">Aucun sort du cycle appris à ce niveau.</p>')+'';
  }else{
   $("combatRotation").innerHTML='<div class="rotation-title">'+s.name+' · niveau '+lvl+'</div>'+(steps.length?'<div class="rotation-flow">'+renderSteps(steps)+'</div>':'<p class="muted">Aucun sort de combat référencé pour ce niveau.</p>');
  }
