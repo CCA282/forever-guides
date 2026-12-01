@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Guide interactif de leveling du Paladin Protection sur WoW Forever, du niveau 1 à 60.">
+<title>Paladin Protection 1–60 — Forever Guides</title>
+<style>
+:root{color-scheme:dark;--bg:#160f19;--panel:#211724;--card:#302033;--line:#593d58;--text:#f7edf5;--muted:#c5afc1;--pink:#ef8bc9;--pink2:#c85e9e;--gold:#e7c77e;--holy:#fff0c8;--green:#9bd5ad;--orange:#f0bd78;--red:#ed9b9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#4a2444 0,#211522 42%,var(--bg) 78%);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{padding:20px clamp(16px,4vw,48px) 25px;border-bottom:1px solid var(--line);background:linear-gradient(115deg,#492440aa,#211724dd)}
+.back{display:inline-block;margin-bottom:12px;color:var(--pink);font-size:13px;font-weight:750;text-decoration:none}.back:hover{color:#fff}
+.eyebrow{color:var(--gold);font-size:11px;font-weight:850;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(27px,4vw,42px);line-height:1.1;margin:7px 0;color:#ffe8f5}header p{max-width:920px;margin:8px 0 0;color:var(--muted)}
+main{max-width:1450px;margin:auto;padding:20px clamp(12px,2.4vw,32px) 55px}
+.levelbox{position:sticky;top:0;z-index:5;background:#211724f2;backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:15px;padding:14px 18px;margin-bottom:18px;box-shadow:0 10px 28px #09060a88}
+.leveltop{display:flex;align-items:center;justify-content:space-between;gap:14px}.leveltop strong{color:var(--pink);font-size:14px;letter-spacing:.08em;text-transform:uppercase}.levelnum{font-size:30px;font-weight:900;color:#ffe5f4;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--pink);cursor:pointer;margin:8px 0 0}.ticks{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.panel{background:linear-gradient(145deg,#2c1e30,#211824);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}.panel h2{margin:0 0 12px;color:var(--pink);font-size:18px}.panel h3{margin:0 0 8px;color:var(--gold);font-size:15px}
+.wide{grid-column:1/-1}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}ul{margin:7px 0 0;padding-left:19px}li{margin:5px 0}strong{color:#fff4fb}
+.pill{display:inline-block;background:#50314d;border:1px solid #79506f;border-radius:20px;padding:3px 9px;margin:2px 4px 2px 0;font-size:12px;color:#ffe5f4}
+.callout{border-left:4px solid var(--gold);background:#403322;padding:10px 12px;border-radius:7px;margin-top:10px}.warning{border-color:var(--orange);background:#3a2c25}.good{border-color:var(--green);background:#23342d}
+.talentcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tree{border:1px solid var(--line);border-radius:10px;padding:11px;background:#1a141e}.tree h3{text-align:center;color:var(--gold);font-size:14px}.talent{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;margin:5px 0;border-radius:7px;background:#302535;color:var(--muted);font-size:12px;border:1px solid transparent}.talent.active{color:#fff;background:#653b5a;border-color:var(--pink);box-shadow:inset 3px 0 var(--pink)}.talent .rank{font-weight:850;color:#ffd9ee;white-space:nowrap}.talent.future{opacity:.42}
+.order{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:7px}.orderitem{background:#302535;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px}.orderitem.current{border-color:var(--pink);background:#55334e}.orderitem .lvl{color:var(--gold);font-weight:850;margin-right:7px}
+footer{padding:20px;text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+a{color:#f3a8d7}a:hover{color:#fff}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.talentcols{grid-template-columns:1fr}.levelbox{position:relative;top:auto}}
+</style>
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">← Retour à l’index des guides</a>
+<div class="eyebrow">Alliance · WoW Forever · Tank & leveling</div>
+<h1>Paladin Protection — Guide de progression 1 à 60</h1>
+<p>Une feuille de route interactive pour suivre les talents, les sorts, la rotation, les quêtes de classe, les zones et les donjons. Les recommandations de talents et de sorts s'appuient sur le guide Wowhead Forever de Riyani.</p>
+</header>
+<main>
+<section class="levelbox" aria-label="Sélection du niveau">
+ <div class="leveltop"><strong>Niveau de ton personnage</strong><span class="levelnum" id="levelLabel">1 / 60</span></div>
+ <input id="level" type="range" min="1" max="60" step="1" value="1" aria-label="Niveau du personnage">
+ <div class="ticks"><span>1</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span></div>
+ <div class="small" id="talentCount">0 point de talent dépensé</div>
+</section>
+<div class="grid">
+<section class="panel"><h2>À faire à ce niveau</h2><div id="milestones"></div></section>
+<section class="panel"><h2>Sorts et compétences à apprendre</h2><div id="spells"></div></section>
+<section class="panel"><h2>Rotation disponible</h2><div id="rotation"></div></section>
+<section class="panel"><h2>Où progresser ?</h2><div id="zones"></div><div id="dungeons"></div></section>
+<section class="panel wide"><h2>Arbre des talents — aperçu au niveau sélectionné</h2><p class="small">Ordre de talents du build leveling Wowhead. Les rangs acquis sont éclairés en rose ; les talents à venir restent atténués. La répartition est un parcours de leveling hybride Vindicte puis Protection, pas un arbre Protection pur.</p><div class="talentcols" id="trees"></div></section>
+<section class="panel wide"><h2>Ordre complet des points de talent</h2><div class="order" id="order"></div></section>
+<section class="panel wide"><h2>Repères importants du Paladin</h2><div class="small">Les quêtes de classe et les montures dépendent de la race/faction. Cette fiche prend comme référence un Paladin de l'Alliance (Humain ou Nain).</div><div class="callout"><strong>Gestion du mana :</strong> évite de lancer Consécration en permanence. Synchronise Jugement et Frappe sacrée pour profiter de la règle des cinq secondes. Si le mana manque, baisse la priorité de Consécration.</div><div class="callout warning"><strong>Attention :</strong> Exorcisme et Colère divine ne figurent volontairement pas dans la rotation, car leur intérêt dépend des morts-vivants/démons, exclus de cette fiche comme demandé.</div></section>
+<section class="panel wide"><h2>Sources et limites</h2><ul><li><a href="https://www.wowhead.com/forever/fr/guide/classes/paladin/protection/tank-leveling-tips" target="_blank" rel="noopener">Wowhead — Guide Paladin Protection leveling</a> : ordre des talents, sorts à entraîner et priorités de rotation.</li><li><a href="https://conquestcapped.com/guides/wow-forever/paladin-class-quests/" target="_blank" rel="noopener">ConquestCapped — Quêtes de classe du Paladin</a> : jalons de classe et montures.</li><li><a href="https://forevermastery.com/en/tools/leveling" target="_blank" rel="noopener">Forever Mastery — Zones et donjons par niveau</a> : plages de niveaux issues du client Forever.</li></ul><p class="small">Les zones et donjons sont des recommandations de progression Alliance par tranches de niveaux, pas une route obligatoire. Les sorts listés sont les entraînements ciblés par Wowhead ; les autres sorts généraux du grimoire ne sont pas exhaustivement répertoriés ici.</p></section>
+</div>
+</main>
+<footer>Forever Guides · World of Warcraft Forever</footer>
+<script>
+const talents=[
+[10,"Bénédiction","Vindicte",1],[11,"Bénédiction","Vindicte",2],[12,"Bénédiction","Vindicte",3],[13,"Bénédiction","Vindicte",4],[14,"Bénédiction","Vindicte",5],
+[15,"Jugement sanctifié","Vindicte",1],[16,"Jugement sanctifié","Vindicte",2],[17,"Jugement sanctifié","Vindicte",3],
+[18,"Conviction","Vindicte",1],[19,"Conviction","Vindicte",2],[20,"Poursuite de la justice","Vindicte",1],[21,"Poursuite de la justice","Vindicte",2],
+[22,"Redoute","Protection",1],[23,"Redoute","Protection",2],[24,"Redoute","Protection",3],[25,"Redoute","Protection",4],[26,"Redoute","Protection",5],
+[27,"Précision","Protection",1],[28,"Précision","Protection",2],[29,"Précision","Protection",3],
+[30,"Faveur du Gardien","Protection",1],[31,"Faveur du Gardien","Protection",2],[32,"Rempart de templier","Protection",1],
+[33,"Spécialisation Bouclier","Protection",1],[34,"Spécialisation Bouclier","Protection",2],
+[35,"Résistance","Protection",1],[36,"Résistance","Protection",2],[37,"Jugement rapide","Protection",1],
+[38,"Fureur vertueuse améliorée","Protection",1],[39,"Fureur vertueuse améliorée","Protection",2],[40,"Fureur vertueuse améliorée","Protection",3],
+[41,"Résistance","Protection",3],[42,"Bouclier sacré","Protection",1],
+[43,"Rétribution","Protection",1],[44,"Rétribution","Protection",2],[45,"Rétribution","Protection",3],[46,"Rétribution","Protection",4],[47,"Rétribution","Protection",5],
+[48,"Credo de fer","Protection",1],[49,"Credo de fer","Protection",2],[50,"Credo de fer","Protection",3],
+[51,"Devoir sacré","Protection",1],[52,"Serment du bouclier","Protection",1],
+[53,"Jugement amélioré","Protection",1],[54,"Jugement amélioré","Protection",2],
+[55,"Justification","Protection",1],[56,"Sentence sacrée","Protection",1],[57,"Justification","Protection",2],[58,"Justification","Protection",3],
+[59,"Conviction","Vindicte",3],[60,"Devoir sacré","Protection",2]
+];
+const spells=[
+[4,"Jugement","Rang 1 · indispensable"],[6,"Frappe sacrée","Rangs 1 à 8 · indispensable"],[10,"Sceau de fureur","Rangs 1 à 7 · indispensable"],
+[12,"Rédemption","Quête de classe · résurrection"],[16,"Aura de vindicte","Rangs 1 à 5 · indispensable"],[20,"Consécration","Rangs 1 à 5 · indispensable"],
+[20,"Sens des morts-vivants","Quête de classe · utilitaire, hors rotation"],[22,"Sceau de justice","Rang 1 · optionnel"],[28,"Aura de résistance à l’Ombre","Optionnel"],
+[32,"Aura de résistance au Givre","Optionnel"],[36,"Aura de résistance au Feu","Optionnel"],[40,"Bénédiction de lumière","Optionnel · sort de soutien"],
+[44,"Marteau de courroux","À ajouter à la priorité sur une cible à faible vie"]
+];
+const milestones=[
+[5,"Métiers : apprenti","Tu peux apprendre le rang Apprenti (compétence jusqu’à 75)."],
+[10,"Métiers : compagnon","Accès au rang Compagnon (jusqu’à 150). Le premier point de talent est disponible."],
+[12,"Quête de classe : Rédemption","Humain : Duthorian Rall à Hurlevent. Nain : Tiza Battleforge à Forgefer. La quête Le Tome de divinité apprend Rédemption."],
+[20,"Métiers : expert","Accès au rang Expert (jusqu’à 225). Début possible de la quête d’arme de classe Alliance, Le Test de droiture."],
+[22,"Cape de classe (Alliance)","La chaîne Must be Delgren à Sombrivage permet d’obtenir la cape du Paladin. À faire si tu suis cette progression de classe."],
+[35,"Métiers : artisan","Accès au rang Artisan (jusqu’à 300), selon le métier et le maître correspondant."],
+[40,"Monture de classe","Le Tome de noblesse apprend Invocation d’un cheval de guerre et la monte associée. La monture 60 % du Paladin est obtenue via cette quête."],
+[50,"Quête de classe : Temple englouti","Une quête de classe Alliance est signalée autour du Temple englouti. Prévois le donjon et vérifie le prérequis exact auprès du donneur de quête."],
+[52,"Étape de classe au Temple englouti","Étape Alliance associée à la quête du Paladin ; niveau indicatif issu des guides communautaires."],
+[60,"Monture épique","La chaîne du Destrier de l’effroi? Non : le Paladin obtient son Destrier de bataille via la quête du Charger auprès de Lord Grayson Shadowbreaker. Coûts et composants à prévoir."]
+];
+const zones=[
+[1,9,"Zone de départ","Dun Morogh (Nains/Gnomes), forêt d’Elwynn (Humains) ou Teldrassil (Elfes de la nuit)."],
+[10,14,"Premières zones","Loch Modan, Marche de l’Ouest ou Sombrivage."],
+[15,19,"Progression Alliance","Marche de l’Ouest, Loch Modan, Sombrivage ; commence à varier vers les Carmines."],
+[20,24,"Nouvelles régions","Bois de la Pénombre, Paluns, Orneval et Carmines."],
+[25,29,"Milieu de progression","Mille pointes (neutre), Paluns, Bois de la Pénombre, Orneval."],
+[30,34,"Zones 30+","Hautes-terres Arathies, Desolace, Vallée de Strangleronce."],
+[35,39,"Zones 35+","Strangleronce, Marécage d’Âprefange, Terres ingrates."],
+[40,44,"Zones 40+","Tanaris, Féralas, Marécage d’Âprefange, Gorge des Vents brûlants."],
+[45,49,"Zones 45+","Tanaris, Féralas, Hinterlands, Azshara."],
+[50,54,"Zones 50+","Cratère d’Un’Goro, Gangrebois, Steppes ardentes, Maleterres de l’Ouest."],
+[55,60,"Fin de leveling","Maleterres de l’Est, Berceau-de-l’Hiver, Silithus, Gangrebois."]
+];
+const dungeons=[
+[13,18,"Hall des Thanes"],[16,26,"Les Mortemines"],[18,30,"Donjon d’Ombrecroc"],[23,32,"La Prison de Hurlevent"],[24,32,"Profondeurs de Brassenoire"],
+[29,38,"Gnomeregan"],[29,38,"Kraal de Tranchebauge"],[30,38,"Monastère écarlate : cimetière"],[33,41,"Monastère écarlate : bibliothèque"],
+[38,46,"Monastère écarlate : armurerie / cathédrale"],[40,50,"Uldaman"],[44,54,"Zul’Farrak"],[48,56,"Maraudon"],[50,60,"Temple englouti"],
+[52,60,"Profondeurs de Rochenoire"],[55,60,"Bas du pic Rochenoire"],[58,60,"Haut du pic Rochenoire"]
+];
+function el(id){return document.getElementById(id)}
+function render(){
+ const lvl=+el("level").value;el("levelLabel").textContent=lvl+" / 60";
+ const earned=talents.filter(t=>t[0]<=lvl).length;el("talentCount").textContent=earned+" point"+(earned>1?"s":"")+" de talent dépensé"+(earned>1?"s":"");
+ const ms=milestones.filter(x=>x[0]===lvl);const past=milestones.filter(x=>x[0]<lvl && x[0]>=lvl-2);
+ el("milestones").innerHTML=(ms.length?ms.map(x=>'<div class="callout"><strong>'+x[1]+'</strong><br>'+x[2]+'</div>').join(""):'<p class="muted">Pas de jalon particulier répertorié à ce niveau.</p>')+(past.length?'<p class="small">À vérifier si ce n’est pas encore fait : '+past.map(x=>x[1]).join(" · ")+'</p>':"");
+ const sp=spells.filter(x=>x[0]===lvl);el("spells").innerHTML=sp.length?'<ul>'+sp.map(x=>'<li><strong>'+x[1]+'</strong> — '+x[2]+'</li>').join("")+'</ul>':'<p class="muted">Aucun nouvel entraînement prioritaire indiqué à ce niveau dans le guide Wowhead.</p>';
+ const known=spells.filter(x=>x[0]<=lvl).map(x=>x[1]);
+ const rotation=[];
+ if(lvl>=10)rotation.push("Maintenir Sceau de fureur pendant le combat.");
+ if(lvl>=4)rotation.push("Lancer Jugement dès qu’il est disponible (hors temps de recharge global).");
+ if(lvl>=20)rotation.push("Utiliser Consécration si le mana le permet ; réduire sa priorité si le mana baisse.");
+ if(lvl>=42)rotation.push("Utiliser Bouclier sacré si tu as investi le point de talent au niveau 42.");
+ if(lvl>=6)rotation.push("Utiliser Frappe sacrée.");
+ if(lvl>=44)rotation.push("Utiliser Marteau de courroux lorsque la cible est à faible vie.");
+ el("rotation").innerHTML=rotation.length?'<ol>'+rotation.map(x=>'<li>'+x+'</li>').join("")+'</ol><p class="small">Pré-combat : Fureur vertueuse et Aura de vindicte. La rotation est une priorité souple, pas une séquence fixe.</p>':'<p class="muted">Tu n’as pas encore débloqué les sorts de la rotation. Utilise tes attaques et bénédictions disponibles.</p>';
+ const z=zones.find(x=>lvl>=x[0]&&lvl<=x[1]);el("zones").innerHTML='<h3>Zones conseillées</h3><p><span class="pill">'+z[2]+'</span></p><p>'+z[3]+'</p>';
+ const ds=dungeons.filter(x=>lvl>=x[0]&&lvl<=x[1]);el("dungeons").innerHTML='<h3>Donjons dans ta tranche</h3>'+(ds.length?'<p>'+ds.map(x=>'<span class="pill">'+x[2]+'</span>').join("")+'</p>':'<p class="muted">Aucun donjon recommandé dans cette tranche.</p>');
+ const trees=["Sacré","Protection","Vindicte"];el("trees").innerHTML=trees.map(tree=>{
+ const items=talents.filter(t=>t[2]===tree);const unique=[...new Map(items.map(t=>[t[1],t])).values()];
+ return '<div class="tree"><h3>'+tree+'</h3>'+unique.map(t=>{const ranks=talents.filter(q=>q[1]===t[1]&&q[2]===tree&&q[0]<=lvl).length;const max=talents.filter(q=>q[1]===t[1]&&q[2]===tree).length;return '<div class="talent '+(ranks?'active':'future')+'"><span>'+t[1]+'</span><span class="rank">'+ranks+'/'+max+'</span></div>'}).join("")+'</div>'
+ }).join("");
+ el("order").innerHTML=talents.map(t=>'<div class="orderitem '+(t[0]===lvl?'current':'')+'"><span class="lvl">'+t[0]+'</span>'+t[1]+' <span class="muted">— '+t[2]+' · rang '+t[3]+'</span></div>').join("");
+}
+el("level").addEventListener("input",render);render();
+</script>
+</body></html>
