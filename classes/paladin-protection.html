@@ -146,7 +146,7 @@ const dungeons=[
 ];
 const specs={
 retribution:{name:"Vindicte · DPS",role:"Dégâts au corps à corps",summary:"Spécialisation orientée dégâts pour progresser seul. Elle privilégie les talents Vindictes et les attaques/sceaux offensifs.",build:"Les pistes communautaires mettent en avant Poursuite de la justice et Œil pour œil dans un build Vindicte profond. Ce sont des orientations, pas un ordre de points universel validé.",rotation:["Maintiens un sceau offensif adapté à ton niveau.","Utilise Jugement et Frappe sacrée dès que disponibles.","Ajoute Consécration sur plusieurs ennemis si ton mana le permet.","Utilise Marteau de courroux sur les cibles à faible vie à partir du niveau 44."],group:"En donjon, joue le rôle DPS : laisse le tank établir la menace et évite de reprendre les ennemis avec tes soins ou dégâts de zone."},
-protection:{name:"Protection · Tank",role:"Tank et contrôle des ennemis",summary:"Spécialisation défensive pour encaisser et tenir plusieurs ennemis. Elle est adaptée au tanking en donjon, mais le leveling solo demande une gestion attentive du mana.",build:"Une piste observée commence par des points en Vindicte puis prend Bouclier sacré en Protection. Privilégie l’Endurance et l’Esprit selon ton équipement ; évite de prendre trop d’ennemis à la fois.",group:"En donjon, marque une cible prioritaire, prends quelques ennemis à la fois et garde assez de mana pour reprendre la menace."},
+protection:{name:"Protection · Tank",role:"Tank et contrôle des ennemis",summary:"Spécialisation défensive pour encaisser et tenir plusieurs ennemis. Elle est adaptée au tanking en donjon, mais le leveling solo demande une gestion attentive du mana.",build:"Build Tank / Pex : commence par investir en Vindicte pour obtenir rapidement Poursuite de la justice et son bonus de vitesse de déplacement (niveaux 20–21). Bascule ensuite vers Protection à partir du niveau 22 pour construire progressivement tes talents défensifs et de menace. La priorité est de conserver une progression confortable en solo tout en préparant le tanking en donjon.",group:"En donjon, marque une cible prioritaire, prends quelques ennemis à la fois et garde assez de mana pour reprendre la menace."},
 holy:{name:"Sacré · Soins",role:"Soins et soutien",summary:"Spécialisation centrée sur les soins et le soutien du groupe. Le leveling solo est généralement moins rapide qu’en Vindicte, mais tu peux soigner efficacement en donjon.",build:"Une orientation communautaire de type « shockadin » investit 21 points en Sacré pour Horion sacré et Champion de la lumière. Elle constitue une piste alternative, pas un build final confirmé.",group:"En donjon, reste à portée du groupe, surveille particulièrement le tank et conserve une réserve de mana pour les situations difficiles."}
 };
 
@@ -173,13 +173,31 @@ const talentOrders={
   [53,57,"Champion de la Lumière","1 à 5/5"],[58,59,"Vindication","2 à 3/3"],[60,60,"Foi inébranlable","1/2"]
  ],
  protection:[
-  [10,14,"Redoute","1 à 5/5"],[15,17,"Précision","1 à 3/3"],[18,19,"Devoir sacré","1 à 2/2"],
-  [20,20,"Rempart du templier","1/1"],[21,22,"Spécialisation Bouclier","1 à 2/2"],[23,24,"Robustesse","1 à 2/5"],
-  [25,25,"Jugement rapide","1/1"],[26,28,"Fureur vertueuse améliorée","1 à 3/3"],[29,29,"Robustesse","3/5"],
-  [30,30,"Bouclier sacré","1/1"],[31,35,"Rétribution","1 à 5/5"],[36,38,"Credo de fer","1 à 3/3"],
-  [39,39,"Robustesse","4/5"],[40,40,"Shieldsworn","1/1"],[41,45,"Anticipation","1 à 5/5"],[46,47,"Stoïcisme","1 à 2/2"],
-  [48,48,"Robustesse","5/5"],[49,51,"Marteau de la justice amélioré","1 à 3/3"],[52,56,"Intelligence divine","1 à 5/5"],
-  [57,58,"Faveur du gardien","1 à 2/2"],[59,60,"Bénédiction","1 à 2/5"]
+  [10,14,"Bénédiction","1 à 5/5"],
+  [15,17,"Jugement sanctifié","1 à 3/3"],
+  [18,19,"Conviction","1 à 2/3"],
+  [20,21,"Poursuite de la justice","1 à 2/2"],
+  [22,26,"Redoute","1 à 5/5"],
+  [27,29,"Précision","1 à 3/3"],
+  [30,31,"Faveur du Gardien","1 à 2/2"],
+  [32,32,"Rempart de templier","1/1"],
+  [33,34,"Spécialisation Bouclier","1 à 2/2"],
+  [35,36,"Résistance","1 à 2/3"],
+  [37,37,"Jugement rapide","1/1"],
+  [38,40,"Fureur vertueuse améliorée","1 à 3/3"],
+  [41,41,"Résistance","3/3"],
+  [42,42,"Bouclier sacré","1/1"],
+  [43,47,"Rétribution","1 à 5/5"],
+  [48,50,"Credo de fer","1 à 3/3"],
+  [51,51,"Devoir sacré","1/2"],
+  [52,52,"Serment du bouclier","1/1"],
+  [53,54,"Jugement amélioré","1 à 2/2"],
+  [55,55,"Justification","1 à 3/3"],
+  [56,56,"Sentence sacrée","1/1"],
+  [57,58,"Justification","2 à 3/3"],
+  [59,59,"Conviction","3/3"],
+  [60,60,"Devoir sacré","2/2"]
+
  ],
  holy:[
   [10,14,"Concentration spirituelle","1 à 5/5"],[15,17,"Lumière guérisseuse","1 à 3/3"],[18,19,"Révérence","1 à 2/2"],
