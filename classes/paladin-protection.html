@@ -335,11 +335,14 @@ function render(){
    {name:"Aura de vindicte",level:16,icon:"spell_holy_auraoflight",note:"Aura à activer avant le combat",group:"prep"},
    {name:"Sceau du Croisé",level:6,icon:"spell_holy_holysmite",note:"À appliquer avant le premier Jugement si la cible dure 20–30 secondes ou plus",group:"prep"},
    {name:"Sceau de sagesse",level:38,icon:"spell_holy_righteousnessaura",note:"Alternative au Sceau du Croisé pour préparer le premier Jugement",group:"prep"},
-   {name:"Sceau de fureur",level:10,icon:"spell_holy_retributionaura",note:"Maintenir pendant le tanking",group:"cycle"},
+   {name:"Sceau de piété",level:1,icon:"ability_thunderbolt",note:"À maintenir pendant le tanking jusqu'à l'apprentissage de Sceau de fureur",group:"cycle",maxLevel:9},
+   {name:"Sceau de fureur",level:10,icon:"spell_holy_retributionaura",note:"À maintenir pendant le tanking à partir du niveau 10",group:"cycle"},
    {name:"Jugement",level:4,icon:"spell_holy_righteousfury",note:"À lancer dès que disponible ; hors temps de recharge global",group:"cycle"},
    {name:"Consécration",level:20,icon:"spell_holy_innerfire",note:"Si le mana le permet ; à déprioriser si le mana manque",group:"cycle"},
+   {name:"Colère divine",level:50,icon:"spell_holy_excorcism",note:"Contre les morts-vivants ou démons, si tu ne tankes pas activement",group:"cycle"},
    {name:"Bouclier sacré",level:42,icon:"spell_holy_blessingofprotection",note:"Si le talent est appris",group:"cycle",talent:true},
    {name:"Frappe sacrée",level:6,icon:"classicon_paladin",note:"À lancer dès que disponible",group:"cycle"},
+   {name:"Exorcisme",level:20,icon:"spell_holy_excorcism_02",note:"Contre les morts-vivants ou démons",group:"cycle"},
    {name:"Marteau de courroux",level:44,icon:"ability_thunderclap",note:"Si tu tankes 0 à 1 cible",group:"cycle"}
   ],
   retribution:[
@@ -360,7 +363,7 @@ function render(){
    {name:"Marteau de courroux",level:44,icon:"ability_thunderclap",note:"Cible à 20 % de vie ou moins"}
   ]
  };
- const steps=rotations[spec].filter(step=>lvl>=step.level);
+ const steps=rotations[spec].filter(step=>lvl>=step.level&&(step.maxLevel===undefined||lvl<=step.maxLevel));
  const renderSteps=list=>list.map((step,i)=>'<div class="rotation-step"><img loading="lazy" src="'+iconUrl(step.icon)+'" alt=""><span><strong>'+step.name+'</strong><small>'+step.note+'</small></span></div>'+(i<list.length-1?'<span class="rotation-arrow" aria-hidden="true">→</span>':'')).join("");
  if(spec==="protection"){
   const prep=steps.filter(step=>step.group==="prep"),cycle=steps.filter(step=>step.group==="cycle");
