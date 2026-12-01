@@ -22,7 +22,7 @@ main{max-width:1450px;margin:auto;padding:20px clamp(12px,2.4vw,32px) 55px}
 .choice-copy{min-width:0}.choice-copy strong{display:block;font-size:13px;line-height:1.2}.choice-copy small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
 .choice-check{margin-left:auto;color:var(--pink);font-size:15px;opacity:0}.choice[aria-pressed="true"] .choice-check{opacity:1}
 .choice:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.choice-hint{font-size:11px;color:var(--muted);margin:7px 0 0}
+
 .config input[type=hidden]{display:none}
 .levelbox{background:#211724f2;border:1px solid var(--line);border-radius:15px;padding:14px 18px;margin-bottom:18px}
 .leveltop{display:flex;align-items:center;justify-content:space-between;gap:14px}.leveltop strong{color:var(--pink);font-size:14px;letter-spacing:.08em;text-transform:uppercase}.levelnum{font-size:30px;font-weight:900;color:#ffe5f4;font-variant-numeric:tabular-nums}
@@ -165,7 +165,7 @@ function paintChoices(group,value){document.querySelectorAll('[data-choice="'+gr
 function setRaceOptions(){
  const faction=$("faction").value,available=raceChoices[faction],race=$("race");
  if(!available.some(x=>x.value===race.value))race.value=available[0].value;
- $("raceChoices").innerHTML=available.map(x=>'<button class="choice" type="button" data-choice="race" data-value="'+x.value+'" aria-pressed="'+(x.value===race.value)+'"><img src="https://wow.zamimg.com/images/wow/icons/large/'+x.icon+'.jpg" alt=""><span class="choice-copy"><strong>'+x.name+'</strong><small>'+x.detail+'</small></span><span class="choice-check" aria-hidden="true">✓</span></button>').join("");
+ $("raceChoices").innerHTML=available.map(x=>'<button class="choice" type="button" data-choice="race" data-value="'+x.value+'" aria-pressed="'+(x.value===race.value)+'"><img src="https://wow.zamimg.com/images/wow/icons/large/'+x.icon+'.jpg" alt=""><span class="choice-copy"><strong>'+x.name+'</strong></span><span class="choice-check" aria-hidden="true">✓</span></button>').join("");
  paintChoices("faction",faction);paintChoices("race",race.value);
 }
 function render(){
