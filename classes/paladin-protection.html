@@ -12,9 +12,18 @@ header{padding:24px clamp(16px,4vw,48px) 30px;border-bottom:1px solid var(--line
 .back{display:inline-block;margin-bottom:12px;color:var(--pink);font-size:13px;font-weight:750;text-decoration:none}.eyebrow{color:var(--gold);font-size:11px;font-weight:850;letter-spacing:.16em;text-transform:uppercase}
 h1{font-size:clamp(27px,4vw,42px);line-height:1.1;margin:7px 0;color:#ffe8f5}header p{max-width:950px;margin:8px 0 0;color:var(--muted)}
 main{max-width:1450px;margin:auto;padding:20px clamp(12px,2.4vw,32px) 55px}
-.config{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:#211724f2;border:1px solid var(--line);border-radius:15px;padding:15px 18px;margin-bottom:16px;box-shadow:0 10px 28px #09060a66}
-.field label{display:block;color:var(--gold);font-size:11px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
-select{width:100%;background:#302535;color:var(--text);border:1px solid #79506f;border-radius:8px;padding:10px;font:inherit;accent-color:var(--pink)}
+.config{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;background:#211724f2;border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:16px;box-shadow:0 10px 28px #09060a66}
+.choice-group{min-width:0}.choice-title{display:block;color:var(--gold);font-size:11px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;margin:0 0 9px}
+.choice-list{display:flex;gap:8px;flex-wrap:wrap}
+.choice{appearance:none;display:flex;flex:1 1 92px;min-width:0;align-items:center;gap:9px;padding:9px;background:#302535;border:1px solid #60475e;border-radius:11px;color:var(--text);font:inherit;text-align:left;cursor:pointer;transition:background .16s,border-color .16s,transform .16s,box-shadow .16s}
+.choice:hover{border-color:var(--pink);background:#3a2a3b;transform:translateY(-1px)}
+.choice[aria-pressed="true"]{border-color:var(--pink);background:linear-gradient(145deg,#56314f,#38283b);box-shadow:0 0 0 2px #ef8bc944,inset 0 0 18px #ef8bc91c}
+.choice img{width:38px;height:38px;object-fit:cover;border-radius:7px;border:1px solid #8a6684;flex:none}
+.choice-copy{min-width:0}.choice-copy strong{display:block;font-size:13px;line-height:1.2}.choice-copy small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.choice-check{margin-left:auto;color:var(--pink);font-size:15px;opacity:0}.choice[aria-pressed="true"] .choice-check{opacity:1}
+.choice:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.choice-hint{font-size:11px;color:var(--muted);margin:7px 0 0}
+.config input[type=hidden]{display:none}
 .levelbox{background:#211724f2;border:1px solid var(--line);border-radius:15px;padding:14px 18px;margin-bottom:18px}
 .leveltop{display:flex;align-items:center;justify-content:space-between;gap:14px}.leveltop strong{color:var(--pink);font-size:14px;letter-spacing:.08em;text-transform:uppercase}.levelnum{font-size:30px;font-weight:900;color:#ffe5f4;font-variant-numeric:tabular-nums}
 input[type=range]{width:100%;accent-color:var(--pink);cursor:pointer;margin:8px 0 0}.ticks{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
@@ -24,7 +33,7 @@ input[type=range]{width:100%;accent-color:var(--pink);cursor:pointer;margin:8px 
 .callout{border-left:4px solid var(--gold);background:#403322;padding:10px 12px;border-radius:7px;margin-top:10px}.warning{border-color:var(--orange);background:#3a2c25}.good{border-color:var(--green);background:#23342d}
 .route{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}.routeitem{background:#302535;border:1px solid var(--line);border-radius:9px;padding:10px}.routeitem strong{display:block;color:var(--pink);margin-bottom:4px}
 .spell-list{display:grid;gap:7px}.spell-row{display:flex;align-items:center;gap:10px;padding:7px 9px;background:#302535;border:1px solid #50394f;border-radius:9px}.spell-row img{width:34px;height:34px;object-fit:cover;border:1px solid #8a6684;border-radius:5px;flex:none}.spell-row strong{display:block}.spell-meta{font-size:11px;color:var(--muted)}.spec-icons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 12px}.spec-icon{display:flex;align-items:center;gap:8px;background:#302535;border:1px solid var(--line);border-radius:9px;padding:8px;font-size:12px}.spec-icon img{width:34px;height:34px;border-radius:5px;border:1px solid #8a6684}.talent-frame{width:100%;height:790px;border:1px solid #76506f;border-radius:12px;background:#130e16}.talent-note{font-size:12px;color:var(--muted);margin:8px 0}.hero-credit{font-size:11px;color:#d7c3d2;margin-top:8px}.pill.new{background:#49351e;border-color:#967344;color:#ffe1a3}.pill.rank{background:#273747;border-color:#55758e;color:#cdeaff}a{color:#f3a8d7}a:hover{color:#fff}footer{padding:20px;text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
-@media(max-width:800px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.config{grid-template-columns:1fr}}
+@media(max-width:900px){.config{grid-template-columns:1fr}.choice-list{flex-wrap:nowrap}.choice{flex:1 1 0}}@media(max-width:800px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}}@media(max-width:480px){.choice-list{flex-wrap:wrap}.choice{flex:1 1 120px}.choice img{width:34px;height:34px}}
 </style>
 </head>
 <body>
@@ -36,9 +45,16 @@ input[type=range]{width:100%;accent-color:var(--pink);cursor:pointer;margin:8px 
 </header>
 <main>
 <section class="config" aria-label="Configuration du personnage">
- <div class="field"><label for="faction">Faction</label><select id="faction"><option value="alliance">Alliance</option><option value="horde">Horde</option></select></div>
- <div class="field"><label for="race">Race</label><select id="race"><option value="human">Humain</option><option value="dwarf">Nain</option></select></div>
- <div class="field"><label for="spec">Spécialisation</label><select id="spec"><option value="retribution">Vindicte · DPS</option><option value="protection">Protection · Tank</option><option value="holy">Sacré · Soins</option></select></div>
+ <div class="choice-group"><span class="choice-title" id="faction-title">1. Choisir une faction</span><div class="choice-list" id="factionChoices" role="group" aria-labelledby="faction-title">
+  <button class="choice" type="button" data-choice="faction" data-value="alliance" aria-pressed="true"><img src="https://wow.zamimg.com/images/wow/icons/large/achievement_pvp_a_16.jpg" alt=""><span class="choice-copy"><strong>Alliance</strong><small>Les royaumes de l’Alliance</small></span><span class="choice-check" aria-hidden="true">✓</span></button>
+  <button class="choice" type="button" data-choice="faction" data-value="horde" aria-pressed="false"><img src="https://wow.zamimg.com/images/wow/icons/large/achievement_pvp_h_16.jpg" alt=""><span class="choice-copy"><strong>Horde</strong><small>La Horde de Forever</small></span><span class="choice-check" aria-hidden="true">✓</span></button>
+ </div><input id="faction" type="hidden" value="alliance"></div>
+ <div class="choice-group"><span class="choice-title" id="race-title">2. Choisir une race</span><div class="choice-list" id="raceChoices" role="group" aria-labelledby="race-title"></div><input id="race" type="hidden" value="human"><p class="choice-hint" id="raceHint">Choisis ton peuple.</p></div>
+ <div class="choice-group"><span class="choice-title" id="spec-title">3. Choisir une spécialisation</span><div class="choice-list" id="specChoices" role="group" aria-labelledby="spec-title">
+  <button class="choice" type="button" data-choice="spec" data-value="retribution" aria-pressed="true"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_holy_auraoflight.jpg" alt=""><span class="choice-copy"><strong>Vindicte</strong><small>DPS au corps à corps</small></span><span class="choice-check" aria-hidden="true">✓</span></button>
+  <button class="choice" type="button" data-choice="spec" data-value="protection" aria-pressed="false"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_paladin_shieldofthetemplar.jpg" alt=""><span class="choice-copy"><strong>Protection</strong><small>Tank et défense</small></span><span class="choice-check" aria-hidden="true">✓</span></button>
+  <button class="choice" type="button" data-choice="spec" data-value="holy" aria-pressed="false"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_holy_holybolt.jpg" alt=""><span class="choice-copy"><strong>Sacré</strong><small>Soins et soutien</small></span><span class="choice-check" aria-hidden="true">✓</span></button>
+ </div><input id="spec" type="hidden" value="retribution"></div>
 </section>
 <section class="levelbox" aria-label="Sélection du niveau">
  <div class="leveltop"><strong>Niveau du personnage</strong><span class="levelnum" id="levelLabel">1 / 60</span></div>
@@ -152,7 +168,18 @@ retribution:{name:"Vindicte · DPS",role:"Dégâts au corps à corps",summary:"S
 protection:{name:"Protection · Tank",role:"Tank et contrôle des ennemis",summary:"Spécialisation défensive pour encaisser et tenir plusieurs ennemis. Elle est adaptée au tanking en donjon, mais le leveling solo demande une gestion attentive du mana.",build:"Une piste observée commence par des points en Vindicte puis prend Bouclier sacré en Protection. Privilégie l’Endurance et l’Esprit selon ton équipement ; évite de prendre trop d’ennemis à la fois.",rotation:["Active Fureur vertueuse avant d’engager pour renforcer ta menace.","Utilise Sceau de fureur, Jugement et Frappe sacrée.","Consécration aide à garder plusieurs ennemis, mais coûte du mana : ne la spamme pas.","Bouclier sacré est une capacité de talent : utilise-le si ton build l’a débloqué.","Marteau du vertueux arrive au niveau 40 dans WoW Forever."],group:"En donjon, marque une cible prioritaire, prends quelques ennemis à la fois et garde assez de mana pour reprendre la menace."},
 holy:{name:"Sacré · Soins",role:"Soins et soutien",summary:"Spécialisation centrée sur les soins et le soutien du groupe. Le leveling solo est généralement moins rapide qu’en Vindicte, mais tu peux soigner efficacement en donjon.",build:"Une orientation communautaire de type « shockadin » investit 21 points en Sacré pour Horion sacré et Champion de la lumière. Elle constitue une piste alternative, pas un build final confirmé.",rotation:["Garde une bénédiction adaptée au groupe et une aura utile.","Utilise Éclair lumineux pour les soins rapides et Lumière sacrée pour les soins plus importants.","Surveille ton mana et évite les soins excessifs.","Horion sacré dépend de tes talents : ajoute-le à tes soins si tu l’as choisi."],group:"En donjon, reste à portée du groupe, surveille particulièrement le tank et conserve une réserve de mana pour les situations difficiles."}
 };
-function setRaceOptions(){const faction=$("faction").value;const race=$("race");race.innerHTML=faction==="alliance"?'<option value="human">Humain</option><option value="dwarf">Nain</option>':'<option value="undead">Mort-vivant</option>'; }
+const raceChoices={
+ alliance:[{value:"human",name:"Humain",detail:"Hurlevent",icon:"achievement_character_human_male"},{value:"dwarf",name:"Nain",detail:"Forgefer",icon:"achievement_character_dwarf_male"}],
+ horde:[{value:"undead",name:"Mort-vivant",detail:"Fossoyeuse",icon:"achievement_character_undead_male"}]
+};
+function paintChoices(group,value){document.querySelectorAll('[data-choice="'+group+'"]').forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.value===value)))}
+function setRaceOptions(){
+ const faction=$("faction").value,available=raceChoices[faction],race=$("race");
+ if(!available.some(x=>x.value===race.value))race.value=available[0].value;
+ $("raceChoices").innerHTML=available.map(x=>'<button class="choice" type="button" data-choice="race" data-value="'+x.value+'" aria-pressed="'+(x.value===race.value)+'"><img src="https://wow.zamimg.com/images/wow/icons/large/'+x.icon+'.jpg" alt=""><span class="choice-copy"><strong>'+x.name+'</strong><small>'+x.detail+'</small></span><span class="choice-check" aria-hidden="true">✓</span></button>').join("");
+ $("raceHint").textContent=faction==="alliance"?"Humain ou Nain : le départ et les premières zones diffèrent.":"Le Paladin Horde de WoW Forever est Mort-vivant.";
+ paintChoices("faction",faction);paintChoices("race",race.value);
+}
 function render(){
  const faction=$("faction").value,race=$("race").value,spec=$("spec").value,lvl=+$("level").value;
  $("levelLabel").textContent=lvl+" / 60";const points=Math.max(0,lvl-9);$("talentCount").textContent=points+" point"+(points>1?"s":"")+" de talent gagné"+(points>1?"s":"");
@@ -167,6 +194,7 @@ function render(){
  const route=routes[race];$("route").innerHTML=route.map(x=>'<div class="routeitem"><strong>Niveau '+x[0]+'</strong>'+x[1]+'</div>').join("");
  $("classQuests").innerHTML='<p>Progression de classe pour un Paladin '+raceName+' :</p><ul>'+classQuests[faction].map(x=>'<li><strong>Niveau '+x[0]+' :</strong> '+x[1]+'</li>').join("")+'</ul><p class="small">Les niveaux indiquent le début ou la plage conseillée des chaînes, pas nécessairement leur validation automatique en jeu. Les chaînes de monture Horde et les quêtes récentes propres à Forever sont à vérifier auprès des donneurs de quête.</p>';
 }
-$("faction").addEventListener("change",()=>{setRaceOptions();render()});$("race").addEventListener("change",render);$("spec").addEventListener("change",render);$("level").addEventListener("input",render);setRaceOptions();render();
+document.querySelector(".config").addEventListener("click",event=>{const button=event.target.closest("[data-choice]");if(!button)return;const group=button.dataset.choice,value=button.dataset.value;$(group).value=value;if(group==="faction")setRaceOptions();paintChoices(group,value);render()});
+$("level").addEventListener("input",render);setRaceOptions();paintChoices("spec",$("spec").value);render();
 </script>
 </body></html>
