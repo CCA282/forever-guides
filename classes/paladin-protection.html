@@ -263,22 +263,23 @@ function renderProgress(faction,race,spec,lvl){
  const questIndexes=[previousIndex,currentIndex,nextIndex].filter((index,i,all)=>index>=0&&all.indexOf(index)===i);
  const talent=talentForLevel(spec,lvl);
  const talentIcons={
-  "Bénédiction":"spell_holy_greaterblessingofsanctuary",
-  "Redoute":"ability_defend",
-  "Précision":"ability_marksmanship",
-  "Devoir sacré":"spell_holy_devotion",
-  "Rempart du templier":"ability_paladin_shieldofthetemplar",
-  "Spécialisation Bouclier":"inv_shield_06",
-  "Robustesse":"inv_shield_06",
-  "Concentration spirituelle":"spell_arcane_blink",
-  "Lumière guérisseuse":"spell_holy_heal",
-  "Révérence":"spell_holy_sealofsalvation",
-  "Faveur divine":"spell_holy_heal",
-  "Illumination":"spell_holy_mindvision",
-  "Serment de Lumière":"spell_holy_holybolt",
-  "Infusion de Lumière":"spell_holy_flashheal",
-  "Précision divine":"ability_rogue_ambush",
-  "Horion sacré":"spell_holy_searinglight"
+  "Bénédiction":"spell_holy_greaterblessingofsanctuary","Jugement sanctifié":"spell_holy_righteousfury","Conviction":"spell_holy_retributionaura",
+  "Poursuite de la justice":"spell_holy_persuitofjustice","Redoute":"ability_defend","Précision":"ability_rogue_ambush",
+  "Faveur du Gardien":"spell_holy_sealofprotection","Rempart de templier":"spell_holy_powerwordbarrier",
+  "Spécialisation Bouclier":"inv_shield_06","Résistance":"spell_holy_devotion","Jugement rapide":"spell_holy_righteousfury",
+  "Fureur vertueuse améliorée":"spell_holy_sealoffury","Bouclier sacré":"spell_holy_blessingofprotection",
+  "Rétribution":"ability_warrior_revenge","Credo de fer":"spell_holy_holybolt","Devoir sacré":"spell_holy_divineintervention",
+  "Serment du bouclier":"inv_shield_05","Jugement amélioré":"ability_paladin_judgement","Justification":"spell_holy_vindication",
+  "Sentence sacrée":"spell_holy_holysmite","Concentration spirituelle":"spell_holy_mindsooth","Lumière guérisseuse":"spell_holy_healingaura",
+  "Révérence":"spell_holy_sealofsalvation","Faveur divine":"spell_holy_heal","Illumination":"spell_holy_greaterheal",
+  "Serment de Lumière":"spell_holy_holybolt","Infusion de Lumière":"spell_holy_flashheal","Précision divine":"ability_rogue_ambush",
+  "Horion sacré":"spell_holy_searinglight","Lumière sans limites":"spell_holy_surgeoflight","Conduit sacré":"spell_holy_holysmite",
+  "Puissance sacrée":"spell_holy_power","Vigile de Lumière":"spell_holy_lightsgrace","Intelligence divine":"spell_holy_lesserheal",
+  "Pouvoir purificateur":"spell_holy_purifyingpower","Sol consacré":"spell_holy_sealofwrath","Sceaux améliorés":"spell_holy_sealofmight",
+  "Force divine":"ability_golemthunderclap","Déviation":"ability_parry","Sceau de commandement":"ability_warrior_innerrage",
+  "Arbitre sacré":"spell_holy_holysmite","Spécialisation Arme à deux mains":"inv_axe_09","Vengeance":"ability_paladin_judgement",
+  "Repentance":"spell_holy_prayerofhealing","Vindication":"spell_holy_vindication","Courroux descellé":"spell_holy_sealofwrath",
+  "Foi inébranlable":"spell_holy_fanaticism","Champion de la Lumière":"spell_holy_summonlightwell"
  };
  const talentKey=talent?Object.keys(talentIcons).find(k=>talent.name.startsWith(k)):null;
  const talentDescriptions={
@@ -330,13 +331,16 @@ function render(){
  const iconUrl=id=>"https://wow.zamimg.com/images/wow/icons/large/"+id+".jpg";
  const rotations={
   protection:[
-   {name:"Sceau de fureur",level:10,icon:"spell_holy_sealofwrath",note:"Maintenir pendant le tanking"},
-   {name:"Jugement",level:4,icon:"spell_holy_righteousfury",note:"Déclencher le sceau"},
-   {name:"Consécration",level:20,icon:"spell_holy_innerfire",note:"Si le mana le permet"},
-   {name:"Bouclier sacré",level:42,icon:"spell_holy_blessingofprotection",note:"Talent appris au niveau 42",talent:true},
-   {name:"Frappe sacrée",level:6,icon:"classicon_paladin",note:"Dès que disponible"},
-   {name:"Marteau de courroux",level:44,icon:"ability_thunderclap",note:"Cible à 20 % de vie ou moins"},
-   {name:"Colère divine",level:50,icon:"spell_holy_excorcism",note:"Contre démons et morts-vivants"}
+   {name:"Fureur vertueuse",level:10,icon:"spell_holy_sealoffury",note:"Buff à activer avant le combat",group:"prep"},
+   {name:"Aura de vindicte",level:16,icon:"spell_holy_auraoflight",note:"Aura à activer avant le combat",group:"prep"},
+   {name:"Sceau du Croisé",level:6,icon:"spell_holy_holysmite",note:"À appliquer avant le premier Jugement si la cible dure 20–30 secondes ou plus",group:"prep"},
+   {name:"Sceau de sagesse",level:38,icon:"spell_holy_righteousnessaura",note:"Alternative au Sceau du Croisé pour préparer le premier Jugement",group:"prep"},
+   {name:"Sceau de fureur",level:10,icon:"spell_holy_retributionaura",note:"Maintenir pendant le tanking",group:"cycle"},
+   {name:"Jugement",level:4,icon:"spell_holy_righteousfury",note:"À lancer dès que disponible ; hors temps de recharge global",group:"cycle"},
+   {name:"Consécration",level:20,icon:"spell_holy_innerfire",note:"Si le mana le permet ; à déprioriser si le mana manque",group:"cycle"},
+   {name:"Bouclier sacré",level:42,icon:"spell_holy_blessingofprotection",note:"Si le talent est appris",group:"cycle",talent:true},
+   {name:"Frappe sacrée",level:6,icon:"classicon_paladin",note:"À lancer dès que disponible",group:"cycle"},
+   {name:"Marteau de courroux",level:44,icon:"ability_thunderclap",note:"Si tu tankes 0 à 1 cible",group:"cycle"}
   ],
   retribution:[
    {name:"Sceau de piété",level:1,icon:"spell_holy_righteousnessaura",note:"Sceau offensif de base"},
@@ -357,8 +361,13 @@ function render(){
   ]
  };
  const steps=rotations[spec].filter(step=>lvl>=step.level);
- $("combatRotation").innerHTML='<div class="rotation-title">'+s.name+' · niveau '+lvl+'</div>'+
-  (steps.length?'<div class="rotation-flow">'+steps.map((step,i)=>'<div class="rotation-step"><img loading="lazy" src="'+iconUrl(step.icon)+'" alt="" onerror="this.src=\'https://wow.zamimg.com/images/wow/icons/large/inv_misc_questionmark.jpg\'"><span><strong>'+step.name+'</strong><small>'+step.note+'</small></span></div>'+(i<steps.length-1?'<span class="rotation-arrow" aria-hidden="true">→</span>':'')).join("")+'</div>':'<p class="muted">Aucun sort de combat référencé pour ce niveau.</p>');
+ const renderSteps=list=>list.map((step,i)=>'<div class="rotation-step"><img loading="lazy" src="'+iconUrl(step.icon)+'" alt=""><span><strong>'+step.name+'</strong><small>'+step.note+'</small></span></div>'+(i<list.length-1?'<span class="rotation-arrow" aria-hidden="true">→</span>':'')).join("");
+ if(spec==="protection"){
+  const prep=steps.filter(step=>step.group==="prep"),cycle=steps.filter(step=>step.group==="cycle");
+  $("combatRotation").innerHTML='<div class="rotation-title">Avant le combat</div>'+(prep.length?'<div class="rotation-flow">'+renderSteps(prep)+'</div>':'<p class="muted">Aucun buff ou sceau préparatoire appris à ce niveau.</p>')+'<div class="rotation-title">Cycle de tanking · niveau '+lvl+'</div>'+(cycle.length?'<div class="rotation-flow">'+renderSteps(cycle)+'</div>':'<p class="muted">Aucun sort du cycle appris à ce niveau.</p>')+'<p class="small">Pour le premier Jugement, utilise le Sceau du Croisé ou le Sceau de sagesse si la cible survit suffisamment longtemps. Sinon, passe directement au cycle.</p>';
+ }else{
+  $("combatRotation").innerHTML='<div class="rotation-title">'+s.name+' · niveau '+lvl+'</div>'+(steps.length?'<div class="rotation-flow">'+renderSteps(steps)+'</div>':'<p class="muted">Aucun sort de combat référencé pour ce niveau.</p>');
+ }
  const learned=spellLevels[lvl]||{n:[],r:[]};const iconFor=name=>{const base=name.split(" · ")[0].replace(" · quête","");const key=Object.keys(spellIcons).find(k=>base.startsWith(k));return "https://wow.zamimg.com/images/wow/icons/large/"+(spellIcons[key]||"inv_misc_questionmark")+".jpg"};const rows=[...learned.n.map(name=>({name,kind:"Nouveau sort",cls:"new"})),...learned.r.map(name=>({name,kind:"Nouveau rang / talent",cls:"rank"}))];$("spells").innerHTML=rows.length?'<div class="spell-list">'+rows.map(x=>'<div class="spell-row"><img loading="lazy" src="'+iconFor(x.name)+'" alt="" onerror="this.src=\'https://wow.zamimg.com/images/wow/icons/large/inv_misc_questionmark.jpg\'"><div><strong>'+x.name+'</strong><div class="spell-meta">'+x.kind+'</div></div></div>').join("")+'</div><p class="small">Visite ton maître de classe tous les deux niveaux. Les talents apparaissent ici au niveau minimal d’accès à leur palier ; leur obtention dépend des points investis dans l’arbre.</p>':'<p class="muted">Aucun nouveau sort ni rang de maître de classe à ce niveau. Consulte le prochain niveau pair pour tes prochains apprentissages.</p>';
  const band=zoneBands.find(x=>lvl>=x.min&&lvl<=x.max);const shared=band.a.filter(z=>band.h.includes(z));const zonesHtml=[...band.a.filter(z=>!shared.includes(z)).map(z=>'<span class="pill alliance">'+z+'</span>'),...band.h.filter(z=>!shared.includes(z)).map(z=>'<span class="pill horde">'+z+'</span>'),...shared.map(z=>'<span class="pill neutral">'+z+'</span>'),...band.both.map(z=>'<span class="pill neutral">'+z+'</span>')].join("");$("zones").innerHTML='<p><strong>Zones adaptées :</strong></p>'+zonesHtml+'<p class="small">Tranche indicative '+band.min+'–'+band.max+'. Les couleurs indiquent l’orientation principale de la zone ; certaines zones sont accessibles aux deux factions.</p>';
  const ds=dungeons.filter(d=>lvl>=d[0]&&lvl<=d[1]);$("dungeons").innerHTML='<h3>Donjons accessibles dans cette tranche</h3>'+(ds.length?'<ul>'+ds.map(d=>'<li>'+d[2]+' <span class="pill '+(d[3]==="alliance"?"alliance":d[3]==="horde"?"horde":"neutral")+'">'+(d[3]==="alliance"?"Alliance":d[3]==="horde"?"Horde":"Neutre / partagé")+'</span> <span class="small">('+d[0]+'–'+d[1]+')</span></li>').join("")+'</ul>':'<p class="muted">Aucun donjon référencé dans cette tranche.</p>');
