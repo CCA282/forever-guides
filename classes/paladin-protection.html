@@ -242,18 +242,9 @@ function renderProgress(faction,race,spec,lvl){
  const quests=classQuestRoutes[faction][race];
  const currentIndex=quests.findIndex(q=>q.level===lvl);
  const questIndexes=[];
- if(currentIndex>=0){
-  if(currentIndex>0)questIndexes.push(currentIndex-1);
-  questIndexes.push(currentIndex);
-  if(currentIndex<quests.length-1)questIndexes.push(currentIndex+1);
- }else{
-  const nextIndex=quests.findIndex(q=>q.level>lvl);
-  if(nextIndex>=0){
-   if(nextIndex>0 && lvl===quests[nextIndex-1].level+1)questIndexes.push(nextIndex-1);
-   questIndexes.push(nextIndex);
-   if(nextIndex+1<quests.length)questIndexes.push(nextIndex+1);
-  }
- }
+ if(currentIndex>=0)questIndexes.push(currentIndex);
+ const nextIndex=quests.findIndex(q=>q.level>lvl);
+ if(nextIndex>=0)questIndexes.push(nextIndex);
  const talent=talentForLevel(spec,lvl);
  const milestoneHtml=milestone?'<div class="progress-card"><span class="pill new">Niveau '+milestone.level+'</span><strong>'+milestone.title+'</strong></div>':'';
  const talentIcons={
