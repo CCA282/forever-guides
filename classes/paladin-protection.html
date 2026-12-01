@@ -31,7 +31,7 @@ input[type=range]{width:100%;accent-color:var(--pink);cursor:pointer;margin:8px 
 .wide{grid-column:1/-1}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}ul,ol{margin:7px 0 0;padding-left:20px}li{margin:5px 0}strong{color:#fff4fb}
 .pill{display:inline-block;background:#50314d;border:1px solid #79506f;border-radius:20px;padding:3px 9px;margin:2px 4px 2px 0;font-size:12px;color:#ffe5f4}
 .callout{border-left:4px solid var(--gold);background:#403322;padding:10px 12px;border-radius:7px;margin-top:10px}.warning{border-color:var(--orange);background:#3a2c25}.good{border-color:var(--green);background:#23342d}
-.progress-card{background:#302535;border:1px solid #60475e;border-radius:9px;padding:10px 12px;margin:8px 0}.progress-card>strong{display:block;color:#fff4fb;margin-top:5px}.progress-card p{margin:5px 0 0;color:var(--muted);font-size:13px}.talent-card{border-color:#9b7442;background:#3a2d24}.quest-row{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #50394f}.quest-row:last-of-type{border-bottom:0}.quest-level{flex:none;align-self:flex-start;border-radius:7px;background:#50314d;border:1px solid #79506f;padding:3px 7px;color:#ffe5f4;font-size:11px;font-weight:800}.quest-row strong{display:block}.quest-row p{margin:4px 0 0;color:var(--muted);font-size:12px}.quest-row.upcoming{opacity:.9;border:1px dashed #79506f;border-radius:8px;padding:9px;margin-top:8px}.progress-card .small{font-size:11px}
+.progress-card{background:#302535;border:1px solid #60475e;border-radius:9px;padding:9px 11px;margin:7px 0}.progress-card>strong{display:block;color:#fff4fb;margin-top:3px}.talent-line{display:flex;align-items:center;gap:9px}.talent-line img{width:36px;height:36px;border-radius:6px;border:1px solid #8a6684}.talent-line strong{margin:0}.talent-card{border-color:#9b7442;background:#3a2d24}.quest-row{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #50394f}.quest-row:last-of-type{border-bottom:0}.quest-level{flex:none;align-self:flex-start;border-radius:7px;background:#50314d;border:1px solid #79506f;padding:3px 7px;color:#ffe5f4;font-size:11px;font-weight:800}.quest-row strong{display:block}.quest-row p{margin:4px 0 0;color:var(--muted);font-size:12px}.quest-row.upcoming{opacity:.9;border:1px dashed #79506f;border-radius:8px;padding:9px;margin-top:8px}.progress-card .small{font-size:11px}
 .route{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}.routeitem{background:#302535;border:1px solid var(--line);border-radius:9px;padding:10px}.routeitem strong{display:block;color:var(--pink);margin-bottom:4px}
 .spell-list{display:grid;gap:7px}.spell-row{display:flex;align-items:center;gap:10px;padding:7px 9px;background:#302535;border:1px solid #50394f;border-radius:9px}.spell-row img{width:34px;height:34px;object-fit:cover;border:1px solid #8a6684;border-radius:5px;flex:none}.spell-row strong{display:block}.spell-meta{font-size:11px;color:var(--muted)}.hero-credit{font-size:11px;color:#d7c3d2;margin-top:8px}.pill.new{background:#49351e;border-color:#967344;color:#ffe1a3}.pill.rank{background:#273747;border-color:#55758e;color:#cdeaff}.pill.alliance{background:#203c59;border-color:#5689b7;color:#d4eaff}.pill.horde{background:#55282b;border-color:#a34d53;color:#ffd9dc}.pill.neutral{background:#57451d;border-color:#a88b3c;color:#ffedb5}.faction-legend{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 12px}.rotation-flow{display:flex;align-items:stretch;gap:7px;flex-wrap:wrap;margin:10px 0 14px}.rotation-step{display:flex;align-items:center;gap:8px;min-width:145px;max-width:230px;flex:1 1 145px;background:#302535;border:1px solid #684b63;border-radius:10px;padding:8px}.rotation-step img{width:38px;height:38px;flex:none;border-radius:6px;border:1px solid #8a6684}.rotation-step strong{display:block;font-size:12px;line-height:1.25}.rotation-step small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.rotation-arrow{align-self:center;color:var(--pink);font-weight:900}.rotation-title{color:var(--gold);font-size:12px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;margin-top:12px}.talent-wrap{width:100%;height:650px;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#160f19}.talent-frame{display:block;width:100%;height:100%;border:0;background:#160f19}a{color:#f3a8d7}a:hover{color:#fff}footer{padding:20px;text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
 @media(max-width:900px){.config{grid-template-columns:1fr}.choice-list{flex-wrap:nowrap}.choice{flex:1 1 0}}@media(max-width:800px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}}@media(max-width:480px){.choice-list{flex-wrap:wrap}.choice{flex:1 1 120px}.choice img{width:34px;height:34px}}
@@ -65,10 +65,10 @@ input[type=range]{width:100%;accent-color:var(--pink);cursor:pointer;margin:8px 
 </section>
 <div class="grid">
 <section class="panel"><h2>Ta progression</h2><div id="identity"></div><div id="milestones"></div></section>
-<section class="panel"><h2>Conseils de spécialisation</h2><div id="specAdvice"></div></section><section class="panel wide"><h2>Cycle des sorts en combat</h2><p class="muted">La séquence s’adapte à la spécialisation et aux sorts disponibles à ton niveau.</p><div id="combatRotation"></div></section>
+<section class="panel"><h2>Conseils de spécialisation</h2><div id="specAdvice"></div></section><section class="panel wide"><h2>Cycle des sorts en combat</h2><div id="combatRotation"></div></section>
 <section class="panel"><h2>Sorts à apprendre</h2><div id="spells"></div></section>
 <section class="panel"><h2>Où progresser à ce niveau ?</h2><div id="zones"></div><div id="dungeons"></div></section>
-<section class="panel wide"><h2>Calculateur de talents</h2><p class="muted" id="calculatorLevel">Niveau 1 · 0 point de talent disponible</p><p class="muted">Le calculateur Wowhead intégré possède son propre réglage de niveau. Le nombre de points théoriquement disponibles ci-dessus suit le niveau du guide.</p><div class="talent-wrap"><iframe class="talent-frame" title="Calculateur de talents Paladin WoW Forever" src="https://www.wowhead.com/forever/fr/talent-calc/embed/paladin/vgakgd-05322102313001531-05233300201_t0/2BEddJ1BCDfHjjkMjqRSet2Cfmffd1e" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p><a class="pill" href="https://www.wowhead.com/forever/fr/talent-calc/paladin/vgakgd-05322102313001531-05233300201_t0/2BEddJ1BCDfHjjkMjqRSet2Cfmffd1e" target="_blank" rel="noopener">Ouvrir le calculateur Wowhead ↗</a></p></section>
+<section class="panel wide"><h2>Calculateur de talents</h2><p class="muted" id="calculatorLevel">Niveau 1 · 0 point de talent disponible</p><div class="talent-wrap"><iframe class="talent-frame" title="Calculateur de talents Paladin WoW Forever" src="https://www.wowhead.com/forever/fr/talent-calc/embed/paladin/vgakgd-05322102313001531-05233300201_t0/2BEddJ1BCDfHjjkMjqRSet2Cfmffd1e" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p><a class="pill" href="https://www.wowhead.com/forever/fr/talent-calc/paladin/vgakgd-05322102313001531-05233300201_t0/2BEddJ1BCDfHjjkMjqRSet2Cfmffd1e" target="_blank" rel="noopener">Ouvrir le calculateur Wowhead ↗</a></p></section>
 <section class="panel wide"><h2>À savoir sur le Paladin</h2><div class="callout"><strong>Les trois spécialisations peuvent progresser dans les mêmes zones.</strong> Le choix Sacré, Protection ou Vindicte change surtout ton rôle en groupe, tes talents et ta façon de combattre, pas l'accès aux régions.</div><div class="callout warning"><strong>Attention aux recommandations de build :</strong> les sources Forever indiquent des orientations de leveling, mais ne valident pas encore un ordre universel de 51 points pour chaque spécialisation. Le guide ne présente donc pas de faux arbre de talents détaillé.</div><div class="callout"><strong>Sorts situationnels :</strong> Exorcisme et Colère divine sont affichés comme outils conditionnels contre les morts-vivants ou démons, pas comme compétences à utiliser systématiquement.</div></section>
 <section class="panel wide"><h2>Sources</h2><ul>
 <li><a href="https://bindonforever.com/fr/leveling" target="_blank" rel="noopener">Bind on Forever — Guide de leveling 1–60</a> : routes Alliance/Horde, niveaux des zones et donjons, build 1.60.1.71139.</li>
@@ -161,16 +161,16 @@ holy:{name:"Sacré · Soins",role:"Soins et soutien",summary:"Spécialisation ce
 };
 
 const progressMilestones=[
- {level:1,title:"Début de l’apprentissage",detail:"Commence les quêtes de classe de ta race et récupère tes premiers sorts auprès du maître de classe."},
- {level:10,title:"Premier point de talent",detail:"Tu obtiens ton premier point de talent. Un point supplémentaire est gagné à chaque niveau jusqu’au niveau 60."},
- {level:12,title:"Quête de Résurrection",detail:"Termine la quête de classe de niveau 12 pour apprendre Rédemption."},
- {level:20,title:"Premier grand palier de talents",detail:"Le 11e point ouvre le talent majeur de la ligne choisie. Côté Alliance, commence aussi la suite du Tome de la vaillance et le Test de droiture."},
- {level:25,title:"Deuxième palier de talents",detail:"Le 16e point ouvre le talent majeur suivant de ton arbre."},
- {level:30,title:"Talent majeur à 21 points",detail:"Le 21e point ouvre le talent majeur de troisième palier. De nouveaux choix de progression deviennent disponibles."},
- {level:40,title:"Monture et double spécialisation",detail:"Palier de monture de classe. La double spécialisation est également disponible à partir du niveau 40."},
- {level:50,title:"Quêtes de classe avancées",detail:"Côté Alliance, la suite de la Pierre de puissance commence au niveau 50 et mène aux Maleterres de l’Ouest."},
- {level:54,title:"Livre de classe",detail:"Le livre « La Lumière et comment la balancer » peut être rendu à Hache-tripes à partir du niveau 54."},
- {level:60,title:"Niveau maximum",detail:"51 points de talent au total. Les suites de quêtes de fin de jeu et la monture épique sont à examiner ; certains détails de la chaîne Forever restent à confirmer."}
+ {level:1,title:"Début de l’apprentissage"},
+ {level:10,title:"Premier point de talent"},
+ {level:12,title:"Quête de Résurrection"},
+ {level:20,title:"Premier talent majeur"},
+ {level:25,title:"Deuxième palier de talents"},
+ {level:30,title:"Talent majeur à 21 points"},
+ {level:40,title:"Monture et double spécialisation"},
+ {level:50,title:"Quêtes de classe avancées"},
+ {level:54,title:"Livre de classe"},
+ {level:60,title:"Niveau maximum"}
 ];
 const talentOrders={
  retribution:[
@@ -248,8 +248,6 @@ function talentForLevel(spec,level){
  return {name:row[2],rank:rankText,range:row[0]===row[1]?"Niveau "+row[0]:"Niveaux "+row[0]+"–"+row[1]};
 }
 function renderProgress(faction,race,spec,lvl){
- const specName=specs[spec].name;
- const points=Math.max(0,lvl-9);
  const milestones=progressMilestones.filter(m=>m.level<=lvl);
  const current=milestones[milestones.length-1];
  const next=progressMilestones.find(m=>m.level>lvl);
@@ -257,12 +255,16 @@ function renderProgress(faction,race,spec,lvl){
  const available=quests.filter(q=>q.level<=lvl);
  const nextQuest=quests.find(q=>q.level>lvl);
  const talent=talentForLevel(spec,lvl);
- const milestoneHtml=current?'<div class="progress-card"><span class="pill new">Palier atteint · niveau '+current.level+'</span><strong>'+current.title+'</strong><p>'+current.detail+'</p></div>':'<div class="progress-card"><span class="pill">Avant le niveau 10</span><strong>Pas encore de talent</strong><p>Les points de talent commencent au niveau 10. Concentre-toi sur les quêtes de départ et les sorts du maître de classe.</p></div>';
- const nextHtml=next?'<div class="progress-card"><span class="pill">Prochain palier · niveau '+next.level+'</span><strong>'+next.title+'</strong><p>'+next.detail+'</p></div>':'<div class="progress-card"><span class="pill">Niveau maximum</span><strong>Progression 1–60 terminée</strong><p>Tu disposes de 51 points de talent. Les activités de fin de jeu prennent le relais.</p></div>';
- const talentHtml=talent?'<div class="progress-card talent-card"><span class="pill new">Talent conseillé · niveau '+lvl+'</span><strong>'+talent.name+'</strong><p>Rang conseillé : <b>'+talent.rank+'</b> · '+talent.range+'.</p><p class="small">Ordre de talents communautaire indicatif pour la spécialisation '+specName+'. Vérifie les prérequis et les noms dans ton arbre de talents en jeu.</p></div>':'<div class="progress-card"><span class="pill">Talent</span><strong>Aucun point à dépenser à ce niveau</strong><p>Le premier point de talent arrive au niveau 10.</p></div>';
+ const milestoneHtml=current?'<div class="progress-card"><span class="pill new">Niveau '+current.level+'</span><strong>'+current.title+'</strong></div>':'';
+ const nextHtml=next?'<div class="small">Prochain palier : '+next.level+' · '+next.title+'</div>':'';
+ const talentIcons={
+  "Bénédiction":"spell_holy_greaterblessingofsanctuary","Redoute":"spell_magic_magearmor","Précision":"ability_marksmanship","Devoir sacré":"spell_holy_devotion","Rempart du templier":"ability_paladin_shieldofthetemplar","Spécialisation Bouclier":"inv_shield_06","Robustesse":"spell_holy_devotion","Concentration spirituelle":"spell_arcane_blink","Lumière guérisseuse":"spell_holy_heal","Révérence":"spell_holy_sealofsalvation","Faveur divine":"spell_holy_heal","Illumination":"spell_holy_mindvision","Serment de Lumière":"spell_holy_holybolt","Infusion de Lumière":"spell_holy_flashheal","Précision divine":"spell_holy_divineillumination","Horion sacré":"spell_holy_searinglight"
+ };
+ const talentKey=talent?Object.keys(talentIcons).find(k=>talent.name.startsWith(k)):null;
+ const talentHtml=talent?'<div class="progress-card talent-card"><div class="talent-line"><img src="https://wow.zamimg.com/images/wow/icons/large/'+(talentIcons[talentKey]||"spell_holy_holybolt")+'.jpg" alt=""><strong>'+talent.name+'</strong><span class="pill rank">'+talent.rank+'</span></div></div>':'';
  const questList=available.map(q=>'<div class="quest-row"><span class="quest-level">Niv. '+q.level+'</span><div><strong>'+q.title+'</strong><div class="small">'+q.where+'</div><p>'+q.detail+'</p></div></div>').join("");
  const nextQuestHtml=nextQuest?'<div class="quest-row upcoming"><span class="quest-level">Niv. '+nextQuest.level+'</span><div><strong>À venir : '+nextQuest.title+'</strong><div class="small">'+nextQuest.where+'</div><p>'+nextQuest.detail+'</p></div></div>':'';
- $("milestones").innerHTML='<h3>Palier de progression</h3>'+milestoneHtml+nextHtml+'<h3>Talent à dépenser</h3>'+talentHtml+'<h3>Quêtes de classe · '+(faction==="alliance"?"Alliance":"Horde")+'</h3>'+(questList||'<p class="muted">Aucune quête de classe de référence avant ce niveau.</p>')+nextQuestHtml+'<p class="small">Les quêtes sont présentées comme des étapes à vérifier dans le journal. Certaines chaînes Forever et récompenses de niveau 60 restent à confirmer en jeu.</p>';
+ $("milestones").innerHTML=(milestoneHtml||nextHtml?'<h3>Palier de progression</h3>'+milestoneHtml+nextHtml:'')+(talentHtml?'<h3>Talent à dépenser</h3>'+talentHtml:'')+'<h3>Quêtes de classe · '+(faction==="alliance"?"Alliance":"Horde")+'</h3>'+(questList||'<p class="muted">Aucune quête de classe de référence avant ce niveau.</p>')+nextQuestHtml;
 }
 
 const raceChoices={
@@ -280,7 +282,7 @@ function render(){
  const faction=$("faction").value,race=$("race").value,spec=$("spec").value,lvl=+$("level").value;
  $("levelLabel").textContent=lvl+" / 60";const points=Math.max(0,lvl-9);$("talentCount").textContent=points+" point"+(points>1?"s":"")+" de talent gagné"+(points>1?"s":"");if($("calculatorLevel"))$("calculatorLevel").textContent="Niveau "+lvl+" · "+points+" point"+(points>1?"s":"")+" de talent disponible"+(points>1?"s":"");
  const raceName={human:"Humain",dwarf:"Nain",undead:"Mort-vivant"}[race];const factionName=faction==="alliance"?"Alliance":"Horde";const s=specs[spec];
- $("identity").innerHTML='<p><span class="pill">'+factionName+'</span><span class="pill">'+raceName+'</span><span class="pill">'+s.name+'</span></p><p><strong>Rôle :</strong> '+s.role+'.</p>';
+ $("identity").innerHTML='<p><span class="pill">'+factionName+'</span><span class="pill">'+raceName+'</span><span class="pill">'+s.name+'</span></p>';
  renderProgress(faction,race,spec,lvl);
  $("specAdvice").innerHTML='<p><strong>'+s.summary+'</strong></p><h3>Orientation des talents</h3><p>'+s.build+'</p><div class="callout">'+s.group+'</div>';
  const iconUrl=id=>"https://wow.zamimg.com/images/wow/icons/large/"+id+".jpg";
@@ -291,7 +293,6 @@ function render(){
    {name:"Consécration",level:20,icon:"spell_holy_innerfire",note:"Si le mana le permet"},
    {name:"Bouclier sacré",level:30,icon:"spell_holy_blessingofprotection",note:"Si le talent est appris",talent:true},
    {name:"Frappe sacrée",level:6,icon:"classicon_paladin",note:"Dès que disponible"},
-   {name:"Exorcisme",level:20,icon:"spell_holy_excorcism_02",note:"Contre démons et morts-vivants"},
    {name:"Marteau de courroux",level:44,icon:"ability_thunderclap",note:"Cible à 20 % de vie ou moins"},
    {name:"Colère divine",level:50,icon:"spell_holy_excorcism",note:"Contre démons et morts-vivants"}
   ],
@@ -302,7 +303,6 @@ function render(){
    {name:"Frappe sacrée",level:6,icon:"classicon_paladin",note:"Dès que disponible"},
    {name:"Sceau d’autorité",level:20,icon:"spell_holy_sealofmight",note:"Si le talent est appris",talent:true},
    {name:"Consécration",level:20,icon:"spell_holy_innerfire",note:"Sur plusieurs ennemis si le mana le permet"},
-   {name:"Exorcisme",level:20,icon:"spell_holy_excorcism_02",note:"Contre démons et morts-vivants"},
    {name:"Marteau de courroux",level:44,icon:"ability_thunderclap",note:"Cible à 20 % de vie ou moins"}
   ],
   holy:[
@@ -310,15 +310,13 @@ function render(){
    {name:"Jugement",level:4,icon:"spell_holy_righteousfury",note:"Déclencher le sceau"},
    {name:"Consécration",level:20,icon:"spell_holy_innerfire",note:"Sur plusieurs ennemis si le mana le permet"},
    {name:"Éclair lumineux",level:20,icon:"spell_holy_flashheal",note:"Soin rapide"},
-   {name:"Exorcisme",level:20,icon:"spell_holy_excorcism_02",note:"Contre démons et morts-vivants"},
    {name:"Horion sacré",level:30,icon:"spell_holy_searinglight",note:"Si le talent est appris",talent:true},
    {name:"Marteau de courroux",level:44,icon:"ability_thunderclap",note:"Cible à 20 % de vie ou moins"}
   ]
  };
  const steps=rotations[spec].filter(step=>lvl>=step.level);
  $("combatRotation").innerHTML='<div class="rotation-title">'+s.name+' · niveau '+lvl+'</div>'+
-  (steps.length?'<div class="rotation-flow">'+steps.map((step,i)=>'<div class="rotation-step"><img loading="lazy" src="'+iconUrl(step.icon)+'" alt="" onerror="this.src=\'https://wow.zamimg.com/images/wow/icons/large/inv_misc_questionmark.jpg\'"><span><strong>'+step.name+'</strong><small>'+step.note+'</small></span></div>'+(i<steps.length-1?'<span class="rotation-arrow" aria-hidden="true">→</span>':'')).join("")+'</div>':'<p class="muted">Aucun sort de combat référencé pour ce niveau.</p>')+
-  '<p class="small">Les capacités liées aux talents ne sont utilisables que si tu as investi les points nécessaires. Les sorts conditionnels ne sont pas à lancer sur toutes les cibles.</p>';
+  (steps.length?'<div class="rotation-flow">'+steps.map((step,i)=>'<div class="rotation-step"><img loading="lazy" src="'+iconUrl(step.icon)+'" alt="" onerror="this.src=\'https://wow.zamimg.com/images/wow/icons/large/inv_misc_questionmark.jpg\'"><span><strong>'+step.name+'</strong><small>'+step.note+'</small></span></div>'+(i<steps.length-1?'<span class="rotation-arrow" aria-hidden="true">→</span>':'')).join("")+'</div>':'<p class="muted">Aucun sort de combat référencé pour ce niveau.</p>')+;
  const learned=spellLevels[lvl]||{n:[],r:[]};const iconFor=name=>{const base=name.split(" · ")[0].replace(" · quête","");const key=Object.keys(spellIcons).find(k=>base.startsWith(k));return "https://wow.zamimg.com/images/wow/icons/large/"+(spellIcons[key]||"inv_misc_questionmark")+".jpg"};const rows=[...learned.n.map(name=>({name,kind:"Nouveau sort",cls:"new"})),...learned.r.map(name=>({name,kind:"Nouveau rang / talent",cls:"rank"}))];$("spells").innerHTML=rows.length?'<div class="spell-list">'+rows.map(x=>'<div class="spell-row"><img loading="lazy" src="'+iconFor(x.name)+'" alt="" onerror="this.src=\'https://wow.zamimg.com/images/wow/icons/large/inv_misc_questionmark.jpg\'"><div><strong>'+x.name+'</strong><div class="spell-meta">'+x.kind+'</div></div></div>').join("")+'</div><p class="small">Visite ton maître de classe tous les deux niveaux. Les talents apparaissent ici au niveau minimal d’accès à leur palier ; leur obtention dépend des points investis dans l’arbre.</p>':'<p class="muted">Aucun nouveau sort ni rang de maître de classe à ce niveau. Consulte le prochain niveau pair pour tes prochains apprentissages.</p>';
  const band=zoneBands.find(x=>lvl>=x.min&&lvl<=x.max);const shared=band.a.filter(z=>band.h.includes(z));const zonesHtml=[...band.a.filter(z=>!shared.includes(z)).map(z=>'<span class="pill alliance">'+z+'</span>'),...band.h.filter(z=>!shared.includes(z)).map(z=>'<span class="pill horde">'+z+'</span>'),...shared.map(z=>'<span class="pill neutral">'+z+'</span>'),...band.both.map(z=>'<span class="pill neutral">'+z+'</span>')].join("");$("zones").innerHTML='<p><strong>Zones adaptées :</strong></p>'+zonesHtml+'<p class="small">Tranche indicative '+band.min+'–'+band.max+'. Les couleurs indiquent l’orientation principale de la zone ; certaines zones sont accessibles aux deux factions.</p>';
  const ds=dungeons.filter(d=>lvl>=d[0]&&lvl<=d[1]);$("dungeons").innerHTML='<h3>Donjons accessibles dans cette tranche</h3>'+(ds.length?'<ul>'+ds.map(d=>'<li>'+d[2]+' <span class="pill '+(d[3]==="alliance"?"alliance":d[3]==="horde"?"horde":"neutral")+'">'+(d[3]==="alliance"?"Alliance":d[3]==="horde"?"Horde":"Neutre / partagé")+'</span> <span class="small">('+d[0]+'–'+d[1]+')</span></li>').join("")+'</ul>':'<p class="muted">Aucun donjon référencé dans cette tranche.</p>');
