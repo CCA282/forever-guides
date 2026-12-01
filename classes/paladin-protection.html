@@ -69,16 +69,6 @@ input[type=range]{width:100%;accent-color:var(--pink);cursor:pointer;margin:8px 
 <section class="panel"><h2>Sorts à apprendre</h2><div id="spells"></div></section>
 <section class="panel"><h2>Où progresser à ce niveau ?</h2><div id="zones"></div><div id="dungeons"></div></section>
 <section class="panel wide"><h2>Calculateur de talents</h2><p class="muted" id="calculatorLevel">Niveau 1 · 0 point de talent disponible</p><div class="talent-wrap"><iframe class="talent-frame" title="Calculateur de talents Paladin WoW Forever" src="https://www.wowhead.com/forever/fr/talent-calc/embed/paladin/vgakgd-05322102313001531-05233300201_t0/2BEddJ1BCDfHjjkMjqRSet2Cfmffd1e" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p><a class="pill" href="https://www.wowhead.com/forever/fr/talent-calc/paladin/vgakgd-05322102313001531-05233300201_t0/2BEddJ1BCDfHjjkMjqRSet2Cfmffd1e" target="_blank" rel="noopener">Ouvrir le calculateur Wowhead ↗</a></p></section>
-<section class="panel wide"><h2>À savoir sur le Paladin</h2><div class="callout"><strong>Les trois spécialisations peuvent progresser dans les mêmes zones.</strong> Le choix Sacré, Protection ou Vindicte change surtout ton rôle en groupe, tes talents et ta façon de combattre, pas l'accès aux régions.</div><div class="callout warning"><strong>Attention aux recommandations de build :</strong> les sources Forever indiquent des orientations de leveling, mais ne valident pas encore un ordre universel de 51 points pour chaque spécialisation. Le guide ne présente donc pas de faux arbre de talents détaillé.</div><div class="callout"><strong>Sorts situationnels :</strong> Exorcisme et Colère divine sont affichés comme outils conditionnels contre les morts-vivants ou démons, pas comme compétences à utiliser systématiquement.</div></section>
-<section class="panel wide"><h2>Sources</h2><ul>
-<li><a href="https://bindonforever.com/fr/leveling" target="_blank" rel="noopener">Bind on Forever — Guide de leveling 1–60</a> : routes Alliance/Horde, niveaux des zones et donjons, build 1.60.1.71139.</li>
-<li><a href="https://bindonforever.com/fr/classes/paladin/leveling" target="_blank" rel="noopener">Bind on Forever — Guide de leveling Paladin</a> : races et orientations de spécialisation.</li>
-<li><a href="https://conquestcapped.com/guides/fr/wow-forever/wow-forever-paladin-abilities/" target="_blank" rel="noopener">ConquestCapped — Capacités du Paladin par niveau</a> : nouveaux sorts, rangs et capacités issues des talents, du niveau 1 à 60.</li>
-<li><a href="https://conquestcapped.com/guides/fr/wow-forever/wow-forever-spells-by-level/" target="_blank" rel="noopener">ConquestCapped — Sorts WoW Forever par niveau</a> : référence générale du maître de classe.</li>
-<li><a href="https://www.wowforeveraddon.com/guides/quests/class/paladin/" target="_blank" rel="noopener">WoW Forever Addon — Quêtes de classe Paladin</a> : quêtes classées par faction.</li>
-<li><a href="https://www.wofwforever.com/en/questlines/" target="_blank" rel="noopener">WoW Forever Outpost — Chaînes de quêtes</a> : étapes Alliance et Horde.</li>
-<li><a href="https://www.wofwforever.com/en/guides/wow-forever-paladin-leveling-talents/" target="_blank" rel="noopener">WoW Forever Outpost — Ordre de talents Paladin 10–60</a> : ordre communautaire par spécialisation, vérifié avec les données Wowhead Forever le 9 novembre 2026.</li><li><a href="https://www.wofwforever.com/en/guides/wow-forever-forsaken-paladin-quests/" target="_blank" rel="noopener">WoW Forever Outpost — Quêtes du Paladin réprouvé</a> : quêtes de classe spécifiques à la Horde.</li>
-</ul><p class="small">Les plages de niveaux sont celles publiées pour le client 1.60.1.71139. Les routes de départ 1–30 sont détaillées ; après le niveau 30, les zones et donjons sont proposés par tranche de niveau à partir des données du jeu. Les zones contestées peuvent être fréquentées par les deux factions.</p></section>
 </div>
 </main>
 <footer>Forever Guides · World of Warcraft Forever</footer>
@@ -248,23 +238,46 @@ function talentForLevel(spec,level){
  return {name:row[2],rank:rankText,range:row[0]===row[1]?"Niveau "+row[0]:"Niveaux "+row[0]+"–"+row[1]};
 }
 function renderProgress(faction,race,spec,lvl){
- const milestones=progressMilestones.filter(m=>m.level<=lvl);
- const current=milestones[milestones.length-1];
- const next=progressMilestones.find(m=>m.level>lvl);
+ const milestone=progressMilestones.find(m=>m.level===lvl);
  const quests=classQuestRoutes[faction][race];
- const available=quests.filter(q=>q.level<=lvl);
- const nextQuest=quests.find(q=>q.level>lvl);
+ const currentIndex=quests.findIndex(q=>q.level===lvl);
+ const questIndexes=[];
+ if(currentIndex>=0){
+  if(currentIndex>0)questIndexes.push(currentIndex-1);
+  questIndexes.push(currentIndex);
+  if(currentIndex<quests.length-1)questIndexes.push(currentIndex+1);
+ }else{
+  const nextIndex=quests.findIndex(q=>q.level>lvl);
+  if(nextIndex>=0){
+   if(nextIndex>0 && lvl===quests[nextIndex-1].level+1)questIndexes.push(nextIndex-1);
+   questIndexes.push(nextIndex);
+   if(nextIndex+1<quests.length)questIndexes.push(nextIndex+1);
+  }
+ }
  const talent=talentForLevel(spec,lvl);
- const milestoneHtml=current?'<div class="progress-card"><span class="pill new">Niveau '+current.level+'</span><strong>'+current.title+'</strong></div>':'';
- const nextHtml=next?'<div class="small">Prochain palier : '+next.level+' · '+next.title+'</div>':'';
+ const milestoneHtml=milestone?'<div class="progress-card"><span class="pill new">Niveau '+milestone.level+'</span><strong>'+milestone.title+'</strong></div>':'';
  const talentIcons={
-  "Bénédiction":"spell_holy_greaterblessingofsanctuary","Redoute":"spell_magic_magearmor","Précision":"ability_marksmanship","Devoir sacré":"spell_holy_devotion","Rempart du templier":"ability_paladin_shieldofthetemplar","Spécialisation Bouclier":"inv_shield_06","Robustesse":"spell_holy_devotion","Concentration spirituelle":"spell_arcane_blink","Lumière guérisseuse":"spell_holy_heal","Révérence":"spell_holy_sealofsalvation","Faveur divine":"spell_holy_heal","Illumination":"spell_holy_mindvision","Serment de Lumière":"spell_holy_holybolt","Infusion de Lumière":"spell_holy_flashheal","Précision divine":"spell_holy_divineillumination","Horion sacré":"spell_holy_searinglight"
+  "Bénédiction":"spell_holy_greaterblessingofsanctuary",
+  "Redoute":"ability_defend",
+  "Précision":"ability_marksmanship",
+  "Devoir sacré":"spell_holy_devotion",
+  "Rempart du templier":"ability_paladin_shieldofthetemplar",
+  "Spécialisation Bouclier":"inv_shield_06",
+  "Robustesse":"inv_shield_06",
+  "Concentration spirituelle":"spell_arcane_blink",
+  "Lumière guérisseuse":"spell_holy_heal",
+  "Révérence":"spell_holy_sealofsalvation",
+  "Faveur divine":"spell_holy_heal",
+  "Illumination":"spell_holy_mindvision",
+  "Serment de Lumière":"spell_holy_holybolt",
+  "Infusion de Lumière":"spell_holy_flashheal",
+  "Précision divine":"ability_rogue_ambush",
+  "Horion sacré":"spell_holy_searinglight"
  };
  const talentKey=talent?Object.keys(talentIcons).find(k=>talent.name.startsWith(k)):null;
  const talentHtml=talent?'<div class="progress-card talent-card"><div class="talent-line"><img src="https://wow.zamimg.com/images/wow/icons/large/'+(talentIcons[talentKey]||"spell_holy_holybolt")+'.jpg" alt=""><strong>'+talent.name+'</strong><span class="pill rank">'+talent.rank+'</span></div></div>':'';
- const questList=available.map(q=>'<div class="quest-row"><span class="quest-level">Niv. '+q.level+'</span><div><strong>'+q.title+'</strong><div class="small">'+q.where+'</div><p>'+q.detail+'</p></div></div>').join("");
- const nextQuestHtml=nextQuest?'<div class="quest-row upcoming"><span class="quest-level">Niv. '+nextQuest.level+'</span><div><strong>À venir : '+nextQuest.title+'</strong><div class="small">'+nextQuest.where+'</div><p>'+nextQuest.detail+'</p></div></div>':'';
- $("milestones").innerHTML=(milestoneHtml||nextHtml?'<h3>Palier de progression</h3>'+milestoneHtml+nextHtml:'')+(talentHtml?'<h3>Talent à dépenser</h3>'+talentHtml:'')+'<h3>Quêtes de classe · '+(faction==="alliance"?"Alliance":"Horde")+'</h3>'+(questList||'<p class="muted">Aucune quête de classe de référence avant ce niveau.</p>')+nextQuestHtml;
+ const questList=questIndexes.map(i=>{const q=quests[i];return '<div class="quest-row"><span class="quest-level">Niv. '+q.level+'</span><div><strong>'+q.title+'</strong><div class="small">'+q.where+'</div><p>'+q.detail+'</p></div></div>';}).join("");
+ $("milestones").innerHTML=(milestoneHtml?'<h3>Palier de progression</h3>'+milestoneHtml:'')+(talentHtml?'<h3>Talent à dépenser</h3>'+talentHtml:'')+'<h3>Quêtes de classe · '+(faction==="alliance"?"Alliance":"Horde")+'</h3>'+questList;
 }
 
 const raceChoices={
