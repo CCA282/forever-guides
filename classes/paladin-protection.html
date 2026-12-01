@@ -49,7 +49,7 @@ a{color:#f3a8d7}a:hover{color:#fff}
 <section class="panel wide"><h2>Arbre des talents — aperçu au niveau sélectionné</h2><p class="small">Ordre de talents du build leveling Wowhead. Les rangs acquis sont éclairés en rose ; les talents à venir restent atténués. La répartition est un parcours de leveling hybride Vindicte puis Protection, pas un arbre Protection pur.</p><div class="talentcols" id="trees"></div></section>
 <section class="panel wide"><h2>Ordre complet des points de talent</h2><div class="order" id="order"></div></section>
 <section class="panel wide"><h2>Repères importants du Paladin</h2><div class="small">Les quêtes de classe et les montures dépendent de la race/faction. Cette fiche prend comme référence un Paladin de l'Alliance (Humain ou Nain).</div><div class="callout"><strong>Gestion du mana :</strong> évite de lancer Consécration en permanence. Synchronise Jugement et Frappe sacrée pour profiter de la règle des cinq secondes. Si le mana manque, baisse la priorité de Consécration.</div><div class="callout warning"><strong>Attention :</strong> Exorcisme et Colère divine ne figurent volontairement pas dans la rotation, car leur intérêt dépend des morts-vivants/démons, exclus de cette fiche comme demandé.</div></section>
-<section class="panel wide"><h2>Sources et limites</h2><ul><li><a href="https://www.wowhead.com/forever/fr/guide/classes/paladin/protection/tank-leveling-tips" target="_blank" rel="noopener">Wowhead — Guide Paladin Protection leveling</a> : ordre des talents, sorts à entraîner et priorités de rotation.</li><li><a href="https://conquestcapped.com/guides/wow-forever/paladin-class-quests/" target="_blank" rel="noopener">ConquestCapped — Quêtes de classe du Paladin</a> : jalons de classe et montures.</li><li><a href="https://forevermastery.com/en/tools/leveling" target="_blank" rel="noopener">Forever Mastery — Zones et donjons par niveau</a> : plages de niveaux issues du client Forever.</li></ul><p class="small">Les zones et donjons sont des recommandations de progression Alliance par tranches de niveaux, pas une route obligatoire. Les sorts listés sont les entraînements ciblés par Wowhead ; les autres sorts généraux du grimoire ne sont pas exhaustivement répertoriés ici.</p></section>
+<section class="panel wide"><h2>Sources et limites</h2><ul><li><a href="https://www.wowhead.com/forever/fr/guide/classes/paladin/protection/tank-leveling-tips" target="_blank" rel="noopener">Wowhead — Guide Paladin Protection leveling</a> : ordre des talents, sorts à entraîner et priorités de rotation.</li><li><a href="https://conquestcapped.com/guides/wow-forever/paladin-class-quests/" target="_blank" rel="noopener">ConquestCapped — Quêtes de classe du Paladin</a> : jalons de classe et montures.</li><li><a href="https://forevermastery.com/en/tools/leveling" target="_blank" rel="noopener">Forever Mastery — Zones et donjons par niveau</a> : plages de niveaux issues du client Forever.</li></ul><p class="small">Les plages des zones et donjons suivent les données Forever publiées par Forever Mastery (client 1.60.1, relevé du 5 novembre 2026). La liste des instances est filtrée selon le niveau, mais certains donjons sont réservés à la Horde. Les sorts listés sont les entraînements ciblés par Wowhead ; les autres sorts généraux du grimoire ne sont pas exhaustivement répertoriés ici.</p></section>
 </div>
 </main>
 <footer>Forever Guides · World of Warcraft Forever</footer>
@@ -89,26 +89,27 @@ const milestones=[
 [40,"Monture de classe","Le Tome de noblesse apprend Invocation d’un cheval de guerre et la monte associée. La monture 60 % du Paladin est obtenue via cette quête."],
 [50,"Quête de classe : Temple englouti","Une quête de classe Alliance est signalée autour du Temple englouti. Prévois le donjon et vérifie le prérequis exact auprès du donneur de quête."],
 [52,"Étape de classe au Temple englouti","Étape Alliance associée à la quête du Paladin ; niveau indicatif issu des guides communautaires."],
-[60,"Monture épique","La chaîne du Destrier de l’effroi? Non : le Paladin obtient son Destrier de bataille via la quête du Charger auprès de Lord Grayson Shadowbreaker. Coûts et composants à prévoir."]
+[60,"Monture épique","La quête du Charger auprès de Lord Grayson Shadowbreaker permet d’obtenir le Destrier de bataille épique. Prévois les composants et les frais de quête ; la chaîne apprend également la monte de compagnon selon les changements de novembre 2026."]
 ];
 const zones=[
-[1,9,"Zone de départ","Dun Morogh (Nains/Gnomes), forêt d’Elwynn (Humains) ou Teldrassil (Elfes de la nuit)."],
-[10,14,"Premières zones","Loch Modan, Marche de l’Ouest ou Sombrivage."],
-[15,19,"Progression Alliance","Marche de l’Ouest, Loch Modan, Sombrivage ; commence à varier vers les Carmines."],
-[20,24,"Nouvelles régions","Bois de la Pénombre, Paluns, Orneval et Carmines."],
-[25,29,"Milieu de progression","Mille pointes (neutre), Paluns, Bois de la Pénombre, Orneval."],
-[30,34,"Zones 30+","Hautes-terres Arathies, Desolace, Vallée de Strangleronce."],
-[35,39,"Zones 35+","Strangleronce, Marécage d’Âprefange, Terres ingrates."],
-[40,44,"Zones 40+","Tanaris, Féralas, Marécage d’Âprefange, Gorge des Vents brûlants."],
-[45,49,"Zones 45+","Tanaris, Féralas, Hinterlands, Azshara."],
-[50,54,"Zones 50+","Cratère d’Un’Goro, Gangrebois, Steppes ardentes, Maleterres de l’Ouest."],
-[55,60,"Fin de leveling","Maleterres de l’Est, Berceau-de-l’Hiver, Silithus, Gangrebois."]
+[1,9,"Zone de départ","Dun Morogh (Nains/Gnomes), forêt d’Elwynn (Humains) ou Teldrassil (Elfes de la nuit). Les zones de départ restent pertinentes jusqu’au niveau 14."],
+[10,14,"Premières zones","Loch Modan, Marche de l’Ouest ou Sombrivage (plages de niveaux Forever : 8–24)."],
+[15,19,"Progression Alliance","Marche de l’Ouest, Loch Modan, Sombrivage ; Hall des Thanes et Ruines de Lordaeron sont les nouveaux donjons de cette tranche."],
+[20,24,"Nouvelles régions","Bois de la Pénombre, Paluns, Orneval et Carmines. Mortemines et Ombrecroc restent pertinents selon le groupe."],
+[25,29,"Milieu de progression","Mille pointes, Paluns, Bois de la Pénombre, Orneval ; site d’excavation des Paluns et Profondeurs de Brassenoire."],
+[30,34,"Zones 30+","Hautes-terres Arathies, Désolace, Vallée de Strangleronce ; Cité de Dalaran, Gnomeregan et Kraal de Tranchebauge."],
+[35,39,"Zones 35+","Strangleronce, Marécage d’Âprefange, Terres ingrates, Féralas ; Cité engloutie, Monastère écarlate et Souilles de Tranchebauge."],
+[40,44,"Zones 40+","Féralas, Hinterlands, Tanaris, Azshara ; Bastion de Krol’dok, Uldaman et Monastère écarlate."],
+[45,49,"Zones 45+","Tanaris, Féralas, Hinterlands, Azshara, Gorge des Vents brûlants ; Zul’Farrak et Maraudon."],
+[50,54,"Zones 50+","Cratère d’Un’Goro, Gangrebois, Steppes ardentes, Maleterres de l’Ouest ; Prison d’Alcaz, Temple englouti et Profondeurs de Rochenoire."],
+[55,60,"Fin de leveling","Maleterres de l’Est, Berceau-de-l’Hiver, Silithus et Mont Hyjal ; nouveaux donjons de haut niveau et instances classiques."]
 ];
 const dungeons=[
-[13,18,"Hall des Thanes"],[16,26,"Les Mortemines"],[18,30,"Donjon d’Ombrecroc"],[23,32,"La Prison de Hurlevent"],[24,32,"Profondeurs de Brassenoire"],
-[29,38,"Gnomeregan"],[29,38,"Kraal de Tranchebauge"],[30,38,"Monastère écarlate : cimetière"],[33,41,"Monastère écarlate : bibliothèque"],
-[38,46,"Monastère écarlate : armurerie / cathédrale"],[40,50,"Uldaman"],[44,54,"Zul’Farrak"],[48,56,"Maraudon"],[50,60,"Temple englouti"],
-[52,60,"Profondeurs de Rochenoire"],[55,60,"Bas du pic Rochenoire"],[58,60,"Haut du pic Rochenoire"]
+[13,18,"Hall des Thanes"],[13,18,"Gouffre de Ragefeu (Horde)"],[15,20,"Ruines de Lordaeron"],[15,24,"Cavernes des lamentations"],[17,26,"Les Mortemines"],[20,30,"Donjon d’Ombrecroc"],
+[24,29,"Site d’excavation : Paluns"],[24,32,"Profondeurs de Brassenoire"],[24,32,"La Prison de Hurlevent"],[28,33,"Cité de Dalaran"],[29,38,"Gnomeregan"],[29,38,"Kraal de Tranchebauge"],
+[30,38,"Monastère écarlate : cimetière"],[33,41,"Monastère écarlate : bibliothèque"],[35,40,"La Cité engloutie"],[36,44,"Monastère écarlate : armurerie"],[37,46,"Souilles de Tranchebauge"],[38,46,"Monastère écarlate : cathédrale"],
+[40,45,"Bastion de Krol’dok"],[41,51,"Uldaman"],[44,54,"Zul’Farrak"],[46,55,"Maraudon"],[48,53,"Prison d’Alcaz"],[50,60,"Temple englouti"],
+[52,60,"Profondeurs de Rochenoire"],[54,60,"Hache-tripes : Est"],[55,60,"Fort de Blackmaw"],[55,60,"Bas du pic Rochenoire"],[56,60,"Hache-tripes : Nord et Ouest"],[58,60,"Terrasse des Façonneurs"],[58,60,"Scholomance et Stratholme"],[59,60,"Haut du pic Rochenoire"]
 ];
 function el(id){return document.getElementById(id)}
 function render(){
