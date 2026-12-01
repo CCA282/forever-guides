@@ -237,11 +237,13 @@ const classQuestRoutes={
 function talentForLevel(spec,level){
  const row=talentOrders[spec].find(item=>level>=item[0]&&level<=item[1]);
  if(!row)return null;
- const rank=level-row[0]+1;
  let rankText=row[3];
  if(row[0]!==row[1] && row[3].includes("à")){
-  const max=Number(row[3].match(/à (\d+)/)?.[1]||rank);
-  rankText=rank+"/"+max;
+  const ranks=row[3].match(/(\d+) à (\d+)\/(\d+)/);
+  if(ranks){
+   const rank=Number(ranks[1])+(level-row[0]);
+   rankText=rank+"/"+ranks[3];
+  }
  }
  return {name:row[2],rank:rankText,range:row[0]===row[1]?"Niveau "+row[0]:"Niveaux "+row[0]+"–"+row[1]};
 }
