@@ -26,7 +26,7 @@ main{max-width:1450px;margin:auto;padding:20px clamp(12px,2.4vw,32px) 55px}
 
 .config input[type=hidden]{display:none}
 .levelbox{background:#211724f2;border:1px solid var(--line);border-radius:15px;padding:14px 18px;margin-bottom:18px}
-.leveltop{display:flex;align-items:center;justify-content:space-between;gap:14px}.leveltop strong{color:var(--pink);font-size:14px;letter-spacing:.08em;text-transform:uppercase}.levelnum{font-size:30px;font-weight:900;color:#ffe5f4;font-variant-numeric:tabular-nums}
+.leveltop{display:flex;align-items:center;justify-content:space-between;gap:14px}.leveltop strong{color:var(--pink);font-size:14px;letter-spacing:.08em;text-transform:uppercase}.level-controls{display:flex;align-items:center;gap:12px}.levelnum{font-size:30px;font-weight:900;color:#ffe5f4;font-variant-numeric:tabular-nums}.level-step{width:34px;height:34px;padding:0;border:1px solid #79506f;border-radius:8px;background:#50314d;color:#ffe5f4;font-size:25px;line-height:1;cursor:pointer}.level-step:hover{background:#684362}.level-step:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.level-step:disabled{opacity:.35;cursor:not-allowed}
 input[type=range]{width:100%;accent-color:var(--pink);cursor:pointer;margin:8px 0 0}.ticks{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.panel{background:linear-gradient(145deg,#2c1e30,#211824);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}.panel h2{margin:0 0 12px;color:var(--pink);font-size:18px}.panel h3{margin:12px 0 7px;color:var(--gold);font-size:15px}
 .wide{grid-column:1/-1}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}ul,ol{margin:7px 0 0;padding-left:20px}li{margin:5px 0}strong{color:#fff4fb}
@@ -59,7 +59,7 @@ input[type=range]{width:100%;accent-color:var(--pink);cursor:pointer;margin:8px 
  </div><input id="spec" type="hidden" value="protection"></div>
 </section>
 <section class="levelbox" aria-label="Sélection du niveau">
- <div class="leveltop"><strong>Niveau du personnage</strong><span class="levelnum" id="levelLabel">1 / 60</span></div>
+ <div class="leveltop"><strong>Niveau du personnage</strong><div class="level-controls"><button class="level-step" type="button" id="levelDown" aria-label="Diminuer le niveau" title="Niveau précédent">‹</button><span class="levelnum" id="levelLabel">1 / 60</span><button class="level-step" type="button" id="levelUp" aria-label="Augmenter le niveau" title="Niveau suivant">›</button></div></div>
  <input id="level" type="range" min="1" max="60" step="1" value="1" aria-label="Niveau du personnage">
  <div class="ticks"><span>1</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span></div>
  <div class="small" id="talentCount">0 point de talent disponible</div>
@@ -324,7 +324,7 @@ function setRaceOptions(){
 }
 function render(){
  const faction=$("faction").value,race=$("race").value,spec=$("spec").value,lvl=+$("level").value;
- $("levelLabel").textContent=lvl+" / 60";const points=Math.max(0,lvl-9);$("talentCount").textContent=points+" point"+(points>1?"s":"")+" de talent gagné"+(points>1?"s":"");if($("calculatorLevel"))$("calculatorLevel").textContent="Niveau "+lvl+" · "+points+" point"+(points>1?"s":"")+" de talent disponible"+(points>1?"s":"");
+ $("levelLabel").textContent=lvl+" / 60";$("levelDown").disabled=lvl<=1;$("levelUp").disabled=lvl>=60;const points=Math.max(0,lvl-9);$("talentCount").textContent=points+" point"+(points>1?"s":"")+" de talent gagné"+(points>1?"s":"");if($("calculatorLevel"))$("calculatorLevel").textContent="Niveau "+lvl+" · "+points+" point"+(points>1?"s":"")+" de talent disponible"+(points>1?"s":"");
  const raceName={human:"Humain",dwarf:"Nain",undead:"Mort-vivant"}[race];const factionName=faction==="alliance"?"Alliance":"Horde";const s=specs[spec];
  $("identity").innerHTML='<p><span class="pill">'+factionName+'</span><span class="pill">'+raceName+'</span><span class="pill">'+s.name+'</span></p>';
  renderProgress(faction,race,spec,lvl);
@@ -363,6 +363,6 @@ function render(){
 
 }
 document.querySelector(".config").addEventListener("click",event=>{const button=event.target.closest("[data-choice]");if(!button)return;const group=button.dataset.choice,value=button.dataset.value;$(group).value=value;if(group==="faction")setRaceOptions();paintChoices(group,value);render()});
-$("level").addEventListener("input",render);setRaceOptions();paintChoices("spec",$("spec").value);render();
+const changeLevel=delta=>{$("level").value=Math.max(1,Math.min(60,Number($("level").value)+delta));render()};$("levelDown").addEventListener("click",()=>changeLevel(-1));$("levelUp").addEventListener("click",()=>changeLevel(1));$("level").addEventListener("input",render);setRaceOptions();paintChoices("spec",$("spec").value);render();
 </script>
 </body></html>
