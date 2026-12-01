@@ -115,8 +115,8 @@ function el(id){return document.getElementById(id)}
 function render(){
  const lvl=+el("level").value;el("levelLabel").textContent=lvl+" / 60";
  const earned=talents.filter(t=>t[0]<=lvl).length;el("talentCount").textContent=earned+" point"+(earned>1?"s":"")+" de talent dépensé"+(earned>1?"s":"");
- const ms=milestones.filter(x=>x[0]===lvl);const past=milestones.filter(x=>x[0]<lvl && x[0]>=lvl-2);
- el("milestones").innerHTML=(ms.length?ms.map(x=>'<div class="callout"><strong>'+x[1]+'</strong><br>'+x[2]+'</div>').join(""):'<p class="muted">Pas de jalon particulier répertorié à ce niveau.</p>')+(past.length?'<p class="small">À vérifier si ce n’est pas encore fait : '+past.map(x=>x[1]).join(" · ")+'</p>':"");
+ const ms=milestones.filter(x=>x[0]===lvl);const past=milestones.filter(x=>x[0]<lvl && x[0]>=lvl-2);const talentNow=talents.find(t=>t[0]===lvl);
+ el("milestones").innerHTML=(talentNow?'<div class="callout good"><strong>Point de talent : '+talentNow[1]+'</strong><br>Arbre '+talentNow[2]+' · rang '+talentNow[3]+'</div>':(lvl>=10?'<p class="small">Aucun nouveau point de talent à dépenser à ce niveau.</p>':'<p class="small">Les points de talent commencent au niveau 10.</p>'))+(ms.length?ms.map(x=>'<div class="callout"><strong>'+x[1]+'</strong><br>'+x[2]+'</div>').join(""):'<p class="muted">Pas d’autre jalon particulier répertorié à ce niveau.</p>')+(past.length?'<p class="small">À vérifier si ce n’est pas encore fait : '+past.map(x=>x[1]).join(" · ")+'</p>':"");
  const sp=spells.filter(x=>x[0]===lvl);el("spells").innerHTML=sp.length?'<ul>'+sp.map(x=>'<li><strong>'+x[1]+'</strong> — '+x[2]+'</li>').join("")+'</ul>':'<p class="muted">Aucun nouvel entraînement prioritaire indiqué à ce niveau dans le guide Wowhead.</p>';
  const known=spells.filter(x=>x[0]<=lvl).map(x=>x[1]);
  const rotation=[];
@@ -126,7 +126,7 @@ function render(){
  if(lvl>=42)rotation.push("Utiliser Bouclier sacré si tu as investi le point de talent au niveau 42.");
  if(lvl>=6)rotation.push("Utiliser Frappe sacrée.");
  if(lvl>=44)rotation.push("Utiliser Marteau de courroux lorsque la cible est à faible vie.");
- el("rotation").innerHTML=rotation.length?'<ol>'+rotation.map(x=>'<li>'+x+'</li>').join("")+'</ol><p class="small">Pré-combat : Fureur vertueuse et Aura de vindicte. La rotation est une priorité souple, pas une séquence fixe.</p>':'<p class="muted">Tu n’as pas encore débloqué les sorts de la rotation. Utilise tes attaques et bénédictions disponibles.</p>';
+ el("rotation").innerHTML=rotation.length?'<ol>'+rotation.map(x=>'<li>'+x+'</li>').join("")+'</ol><p class="small">Pré-combat : '+(lvl>=16?"Fureur vertueuse et Aura de vindicte.":"utilise tes bénédictions et auras déjà apprises.")+' La rotation est une priorité souple, pas une séquence fixe.</p>':'<p class="muted">Tu n’as pas encore débloqué les sorts de la rotation. Utilise tes attaques et bénédictions disponibles.</p>';
  const z=zones.find(x=>lvl>=x[0]&&lvl<=x[1]);el("zones").innerHTML='<h3>Zones conseillées</h3><p><span class="pill">'+z[2]+'</span></p><p>'+z[3]+'</p>';
  const ds=dungeons.filter(x=>lvl>=x[0]&&lvl<=x[1]);el("dungeons").innerHTML='<h3>Donjons dans ta tranche</h3>'+(ds.length?'<p>'+ds.map(x=>'<span class="pill">'+x[2]+'</span>').join("")+'</p>':'<p class="muted">Aucun donjon recommandé dans cette tranche.</p>');
  const trees=["Sacré","Protection","Vindicte"];el("trees").innerHTML=trees.map(tree=>{
