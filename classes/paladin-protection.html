@@ -94,8 +94,8 @@ const spellLevels = {
 34:{n:["Bouclier divin"],r:["Sceau de piété · rang 5","Bénédiction de sagesse · rang 3","Éclair lumineux · rang 3","Sceau de fureur · rang 4"]},
 36:{n:["Aura de résistance au Feu"],r:["Rédemption · rang 3","Exorcisme · rang 3","Frappe sacrée · rang 5","Aura de vindicte · rang 3"]},
 38:{n:["Sceau de sagesse"],r:["Lumière sacrée · rang 6","Renvoi des morts-vivants · rang 2","Bénédiction de protection · rang 3"]},
-40:{n:["Marteau du vertueux","Invocation d'un cheval de guerre · quête"],r:["Consécration · rang 3","Horion sacré · rang 2","Sceau de lumière · rang 2","Vigile de Lumière · talent","Aura de dévotion · rang 5","Marteau de la justice · rang 3","Aura de résistance à l'Ombre · rang 2","Bouclier sacré · rang 2","Sceau d'autorité · rang 3"]},
-42:{n:["Épuration"],r:["Bouclier sacré · talent","Sceau de piété · rang 6","Éclair lumineux · rang 4","Sceau de fureur · rang 5","Bénédiction de puissance · rang 5","Sceau du Croisé · rang 5"]},
+40:{n:["Marteau du vertueux","Invocation d'un cheval de guerre · quête"],r:["Consécration · rang 3","Horion sacré · rang 2","Sceau de lumière · rang 2","Vigile de Lumière · talent","Aura de dévotion · rang 5","Marteau de la justice · rang 3","Aura de résistance à l'Ombre · rang 2","Sceau d'autorité · rang 3"]},
+42:{n:["Épuration"],r:["Bouclier sacré · talent","Bouclier sacré · rang 2","Sceau de piété · rang 6","Éclair lumineux · rang 4","Sceau de fureur · rang 5","Bénédiction de puissance · rang 5","Sceau du Croisé · rang 5"]},
 44:{n:["Marteau de courroux"],r:["Bénédiction de sagesse · rang 4","Exorcisme · rang 4","Aura de résistance au Givre · rang 2","Frappe sacrée · rang 6"]},
 46:{n:["Bénédiction de sacrifice"],r:["Lumière sacrée · rang 7","Aura de vindicte · rang 4"]},
 48:{n:[],r:["Rédemption · rang 4","Horion sacré · rang 3","Sceau de sagesse · rang 2","Aura de résistance au Feu · rang 2"]},
@@ -107,7 +107,7 @@ const spellLevels = {
 60:{n:["Bénédiction des rois supérieure","Invocation de destrier · quête"],r:["Lumière sacrée · rang 9","Rédemption · rang 5","Bénédiction de sagesse · rang 6","Consécration · rang 5","Exorcisme · rang 6","Sceau de lumière · rang 4","Vigile de Lumière · rang 3","Marteau de courroux · rang 3","Colère divine · rang 2","Bénédiction de sagesse supérieure · rang 2","Aura de dévotion · rang 7","Bouclier sacré · rang 4","Aura de résistance au Feu · rang 3","Bénédiction de puissance · rang 7","Frappe sacrée · rang 8","Sceau d'autorité · rang 5","Bénédiction de puissance supérieure · rang 2"]}
 };
 const spellIcons = {
-"Lumière sacrée":"spell_holy_holybolt","Sceau de piété":"spell_holy_righteousnessaura","Aura de dévotion":"spell_holy_devotionaura",
+"Lumière sacrée":"spell_holy_holybolt","Sceau de piété":"ability_thunderbolt","Aura de dévotion":"spell_holy_devotionaura",
 "Bénédiction de puissance":"spell_holy_fistofjustice","Jugement":"spell_holy_righteousfury","Protection divine":"spell_holy_restoration",
 "Frappe sacrée":"spell_holy_sealofwrath","Sceau du Croisé":"spell_holy_holysmite","Purification":"spell_holy_purify",
 "Marteau de la justice":"spell_holy_sealofmight","Imposition des mains":"spell_holy_layonhands","Bénédiction de protection":"spell_holy_sealofprotection",
@@ -263,13 +263,13 @@ function renderProgress(faction,race,spec,lvl){
  const questIndexes=[previousIndex,currentIndex,nextIndex].filter((index,i,all)=>index>=0&&all.indexOf(index)===i);
  const talent=talentForLevel(spec,lvl);
  const talentIcons={
-  "Bénédiction":"spell_holy_greaterblessingofsanctuary","Jugement sanctifié":"spell_holy_righteousfury","Conviction":"spell_holy_retributionaura",
-  "Poursuite de la justice":"spell_holy_persuitofjustice","Redoute":"ability_defend","Précision":"ability_marksmanship",
-  "Faveur du Gardien":"spell_holy_sealofprotection","Rempart de templier":"spell_holy_powerwordbarrier",
-  "Spécialisation Bouclier":"inv_shield_06","Résistance":"spell_holy_devotion","Jugement rapide":"spell_holy_righteousfury",
+  "Bénédiction":"spell_frost_windwalkon","Jugement sanctifié":"ability_paladin_judgementblue","Conviction":"spell_holy_retributionaura",
+  "Poursuite de la justice":"spell_holy_persuitofjustice","Redoute":"ability_defend","Précision":"ability_rogue_ambush",
+  "Faveur du Gardien":"spell_holy_sealofprotection","Rempart de templier":"ability_paladin_shieldofthetemplar",
+  "Spécialisation Bouclier":"inv_shield_06","Résistance":"spell_holy_improvedresistanceauras","Jugement rapide":"spell_holy_righteousfury",
   "Fureur vertueuse améliorée":"spell_holy_sealoffury","Bouclier sacré":"spell_holy_blessingofprotection",
-  "Rétribution":"ability_warrior_revenge","Credo de fer":"spell_holy_holybolt","Devoir sacré":"spell_holy_divineintervention",
-  "Serment du bouclier":"inv_shield_05","Jugement amélioré":"ability_paladin_judgement","Justification":"spell_holy_vindication",
+  "Rétribution":"ability_warrior_revenge","Credo de fer":"spell_holy_improvedresistanceauras","Devoir sacré":"spell_holy_divineintervention",
+  "Serment du bouclier":"spell_holy_greaterblessingofsanctuary","Jugement amélioré":"ability_paladin_judgementblue","Justification":"spell_holy_vindication",
   "Sentence sacrée":"spell_holy_holysmite","Concentration spirituelle":"spell_holy_mindsooth","Lumière guérisseuse":"spell_holy_healingaura",
   "Révérence":"spell_holy_sealofsalvation","Faveur divine":"spell_holy_heal","Illumination":"spell_holy_greaterheal",
   "Serment de Lumière":"spell_holy_holybolt","Infusion de Lumière":"spell_holy_flashheal","Précision divine":"ability_rogue_ambush",
