@@ -17,6 +17,7 @@ main{max-width:1450px;margin:auto;padding:20px clamp(12px,2.4vw,32px) 55px}
 .choice-list{display:flex;gap:8px;flex-wrap:wrap}
 .choice{appearance:none;display:flex;flex:1 1 92px;min-width:0;align-items:center;gap:9px;padding:9px;background:#302535;border:1px solid #60475e;border-radius:11px;color:var(--text);font:inherit;text-align:left;cursor:pointer;transition:background .16s,border-color .16s,transform .16s,box-shadow .16s}
 .choice:hover{border-color:var(--pink);background:#3a2a3b;transform:translateY(-1px)}
+.choice:disabled{opacity:.42;filter:grayscale(1);cursor:not-allowed;transform:none}.choice:disabled:hover{border-color:#60475e;background:#302535}
 .choice[aria-pressed="true"]{border-color:var(--pink);background:linear-gradient(145deg,#56314f,#38283b);box-shadow:0 0 0 2px #ef8bc944,inset 0 0 18px #ef8bc91c}
 .choice img{width:38px;height:38px;object-fit:cover;border-radius:7px;border:1px solid #8a6684;flex:none}
 .choice-copy{min-width:0}.choice-copy strong{display:block;font-size:13px;line-height:1.2}.choice-copy small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
@@ -52,10 +53,10 @@ input[type=range]{width:100%;accent-color:var(--pink);cursor:pointer;margin:8px 
  </div><input id="faction" type="hidden" value="alliance"></div>
  <div class="choice-group"><span class="choice-title" id="race-title">2. Choisir une race</span><div class="choice-list" id="raceChoices" role="group" aria-labelledby="race-title"></div><input id="race" type="hidden" value="human"></div>
  <div class="choice-group"><span class="choice-title" id="spec-title">3. Choisir une spécialisation</span><div class="choice-list" id="specChoices" role="group" aria-labelledby="spec-title">
-  <button class="choice" type="button" data-choice="spec" data-value="retribution" aria-pressed="true"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_holy_auraoflight.jpg" alt=""><span class="choice-copy"><strong>Vindicte</strong></span><span class="choice-check" aria-hidden="true">✓</span></button>
-  <button class="choice" type="button" data-choice="spec" data-value="protection" aria-pressed="false"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_paladin_shieldofthetemplar.jpg" alt=""><span class="choice-copy"><strong>Protection</strong></span><span class="choice-check" aria-hidden="true">✓</span></button>
-  <button class="choice" type="button" data-choice="spec" data-value="holy" aria-pressed="false"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_holy_holybolt.jpg" alt=""><span class="choice-copy"><strong>Sacré</strong></span><span class="choice-check" aria-hidden="true">✓</span></button>
- </div><input id="spec" type="hidden" value="retribution"></div>
+  <button class="choice" type="button" data-choice="spec" data-value="retribution" aria-pressed="false" disabled title="Coming soon"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_holy_auraoflight.jpg" alt=""><span class="choice-copy"><strong>Vindicte</strong></span><span class="choice-check" aria-hidden="true">✓</span></button>
+  <button class="choice" type="button" data-choice="spec" data-value="protection" aria-pressed="true"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_paladin_shieldofthetemplar.jpg" alt=""><span class="choice-copy"><strong>Protection</strong></span><span class="choice-check" aria-hidden="true">✓</span></button>
+  <button class="choice" type="button" data-choice="spec" data-value="holy" aria-pressed="false" disabled title="Coming soon"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_holy_holybolt.jpg" alt=""><span class="choice-copy"><strong>Sacré</strong></span><span class="choice-check" aria-hidden="true">✓</span></button>
+ </div><input id="spec" type="hidden" value="protection"></div>
 </section>
 <section class="levelbox" aria-label="Sélection du niveau">
  <div class="leveltop"><strong>Niveau du personnage</strong><span class="levelnum" id="levelLabel">1 / 60</span></div>
@@ -345,23 +346,8 @@ function render(){
    {name:"Exorcisme",level:20,icon:"spell_holy_excorcism_02",note:"Contre les morts-vivants ou démons",group:"cycle"},
    {name:"Marteau de courroux",level:44,icon:"ability_thunderclap",note:"Si tu tankes 0 à 1 cible",group:"cycle"}
   ],
-  retribution:[
-   {name:"Sceau de piété",level:1,icon:"spell_holy_righteousnessaura",note:"Sceau offensif de base"},
-   {name:"Jugement",level:4,icon:"spell_holy_righteousfury",note:"Déclencher le sceau"},
-   {name:"Sceau du Croisé",level:6,icon:"spell_holy_holysmite",note:"Selon la durée du combat"},
-   {name:"Frappe sacrée",level:6,icon:"classicon_paladin",note:"Dès que disponible"},
-   {name:"Sceau d’autorité",level:20,icon:"spell_holy_sealofmight",note:"Si le talent est appris",talent:true},
-   {name:"Consécration",level:20,icon:"spell_holy_innerfire",note:"Sur plusieurs ennemis si le mana le permet"},
-   {name:"Marteau de courroux",level:44,icon:"ability_thunderclap",note:"Cible à 20 % de vie ou moins"}
-  ],
-  holy:[
-   {name:"Sceau de piété",level:1,icon:"spell_holy_righteousnessaura",note:"Pour les combats en solo"},
-   {name:"Jugement",level:4,icon:"spell_holy_righteousfury",note:"Déclencher le sceau"},
-   {name:"Consécration",level:20,icon:"spell_holy_innerfire",note:"Sur plusieurs ennemis si le mana le permet"},
-   {name:"Éclair lumineux",level:20,icon:"spell_holy_flashheal",note:"Soin rapide"},
-   {name:"Horion sacré",level:30,icon:"spell_holy_searinglight",note:"Si le talent est appris",talent:true},
-   {name:"Marteau de courroux",level:44,icon:"ability_thunderclap",note:"Cible à 20 % de vie ou moins"}
-  ]
+  retribution:[],
+  holy:[]
  };
  const steps=rotations[spec].filter(step=>lvl>=step.level&&(step.maxLevel===undefined||lvl<=step.maxLevel));
  const renderSteps=list=>list.map((step,i)=>'<div class="rotation-step"><img loading="lazy" src="'+iconUrl(step.icon)+'" alt=""><span><strong>'+step.name+'</strong><small>'+step.note+'</small></span></div>'+(i<list.length-1?'<span class="rotation-arrow" aria-hidden="true">→</span>':'')).join("");
