@@ -281,7 +281,30 @@ function renderProgress(faction,race,spec,lvl){
   "Horion sacré":"spell_holy_searinglight"
  };
  const talentKey=talent?Object.keys(talentIcons).find(k=>talent.name.startsWith(k)):null;
- const talentHtml=talent?'<div class="progress-card talent-card"><div class="talent-line"><img src="https://wow.zamimg.com/images/wow/icons/large/'+(talentIcons[talentKey]||"spell_holy_holybolt")+'.jpg" alt=""><strong>'+talent.name+'</strong><span class="pill rank">'+talent.rank+'</span></div></div>':'';
+ const talentDescriptions={
+  "Bénédiction":"Réduit le coût en mana des sorts et techniques instantanés.",
+  "Jugement sanctifié":"Permet à Jugement de récupérer une partie du coût en mana du sceau jugé.",
+  "Conviction":"Augmente les chances de coup critique des sorts et des attaques.",
+  "Poursuite de la justice":"Augmente la vitesse de déplacement et celle de la monture de 15 %.",
+  "Redoute":"Les attaques en mêlée subies peuvent augmenter les chances de blocage pendant 10 secondes, ou jusqu'à 5 blocages.",
+  "Précision":"Augmente les chances de toucher.",
+  "Faveur du Gardien":"Réduit le temps de recharge de Bénédiction de protection et augmente la durée de Bénédiction de liberté.",
+  "Rempart de templier":"Confère un bouclier absorbant des dégâts équivalant à 100 % des points de vie maximum pendant 8 secondes. Applique Longanimité.",
+  "Spécialisation Bouclier":"Augmente l'absorption du bouclier et permet aux blocages de restaurer du mana.",
+  "Résistance":"Augmente le score d'armure des objets.",
+  "Jugement rapide":"Libère l'énergie d'un sceau sur un ennemi sans consommer le sceau.",
+  "Fureur vertueuse améliorée":"Lorsque Fureur vertueuse est active, réduit les dégâts subis.",
+  "Bouclier sacré":"Augmente les chances de blocage et inflige des dégâts du Sacré à chaque attaque bloquée, en générant davantage de menace.",
+  "Rétribution":"Les blocages et les coups critiques subis peuvent accorder des attaques supplémentaires.",
+  "Credo de fer":"Augmente la menace générée par Frappe sacrée. Sous Fureur vertueuse, Frappe sacrée réduit aussi les dégâts subis.",
+  "Devoir sacré":"Réduit le temps de recharge de Bouclier divin, Protection divine et Rempart de templier, ainsi que la durée de Longanimité.",
+  "Serment du bouclier":"Réduit le temps de recharge de Frappe sacrée. Celle-ci frappe avec le bouclier et permet de bloquer les sorts.",
+  "Jugement amélioré":"Réduit le temps de recharge de Jugement.",
+  "Justification":"Les attaques en mêlée peuvent réduire la puissance d'attaque de la cible pendant 30 secondes.",
+  "Sentence sacrée":"Augmente les dégâts de Frappe sacrée et réinitialise les effets de Jugement sur la cible."
+ };
+ const talentDescription=talent?talentDescriptions[talent.name]||"": "";
+ const talentHtml=talent?'<div class="progress-card talent-card"><div class="talent-line"><img src="https://wow.zamimg.com/images/wow/icons/large/'+(talentIcons[talentKey]||"spell_holy_holybolt")+'.jpg" alt=""><strong>'+talent.name+'</strong><span class="pill rank">'+talent.rank+'</span></div>'+(talentDescription?'<p class="small">'+talentDescription+'</p>':'')+'</div>':'';
  const questList=questIndexes.map(i=>{const q=quests[i];return '<div class="quest-row"><span class="quest-level">Niv. '+q.level+'</span><div><strong>'+q.title+'</strong><div class="small">'+q.where+'</div><p>'+q.detail+'</p></div></div>';}).join("");
  $("milestones").innerHTML=(talentHtml?'<h3>Talent à dépenser</h3>'+talentHtml:'')+'<h3>Quêtes de classe · '+(faction==="alliance"?"Alliance":"Horde")+'</h3>'+questList;
 }
