@@ -1,10 +1,19 @@
 # Forever Guides
 
-Petit site statique pour rassembler des guides et tutoriels, principalement autour de **World of Warcraft Forever**.
+Site statique consacré exclusivement aux guides et tutoriels de **World of Warcraft Forever**.
+
+## Organisation
+
+- `metiers/` : pêche, cuisine, couture, forge, minage…
+- `classes/` : progression, talents, équipements…
+- `zones-leveling/` : parcours de leveling et quêtes…
+- `donjons-raids/` : stratégies, boss et prérequis…
+- `objets-farming/` : composants, recettes et emplacements…
+- `guides-pratiques/` : astuces, macros et fonctionnalités spécifiques à Forever…
 
 ## Guides disponibles
 
-- [Pêche & Cuisine — 1 à 300 (Alliance)](guides/wow-forever/peche-cuisine.html)
+- [Pêche & Cuisine — 1 à 300 (Alliance)](metiers/peche-cuisine.html)
 
 ## Publication
 
