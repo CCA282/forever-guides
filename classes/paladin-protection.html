@@ -89,13 +89,13 @@ const spellLevels = {
 24:{n:["Renvoi des morts-vivants"],r:["Rédemption · rang 2","Bénédiction de sagesse · rang 2","Marteau de la justice · rang 2","Bénédiction de protection · rang 2"]},
 26:{n:[],r:["Sceau de piété · rang 4","Éclair lumineux · rang 2","Sceau de fureur · rang 3","Aura de vindicte · rang 2"]},
 28:{n:["Aura de résistance à l'Ombre"],r:["Exorcisme · rang 2","Frappe sacrée · rang 4"]},
-30:{n:["Sceau de lumière","Intervention divine"],r:["Lumière sacrée · rang 5","Imposition des mains · rang 2","Consécration · rang 2","Horion sacré · talent","Aura de dévotion · rang 4","Bouclier sacré · talent","Sceau d'autorité · rang 2"]},
+30:{n:["Sceau de lumière","Intervention divine"],r:["Lumière sacrée · rang 5","Imposition des mains · rang 2","Consécration · rang 2","Horion sacré · talent","Aura de dévotion · rang 4","Sceau d'autorité · rang 2"]},
 32:{n:["Aura de résistance au Givre"],r:["Bénédiction de puissance · rang 4","Sceau du Croisé · rang 4"]},
 34:{n:["Bouclier divin"],r:["Sceau de piété · rang 5","Bénédiction de sagesse · rang 3","Éclair lumineux · rang 3","Sceau de fureur · rang 4"]},
 36:{n:["Aura de résistance au Feu"],r:["Rédemption · rang 3","Exorcisme · rang 3","Frappe sacrée · rang 5","Aura de vindicte · rang 3"]},
 38:{n:["Sceau de sagesse"],r:["Lumière sacrée · rang 6","Renvoi des morts-vivants · rang 2","Bénédiction de protection · rang 3"]},
 40:{n:["Marteau du vertueux","Invocation d'un cheval de guerre · quête"],r:["Consécration · rang 3","Horion sacré · rang 2","Sceau de lumière · rang 2","Vigile de Lumière · talent","Aura de dévotion · rang 5","Marteau de la justice · rang 3","Aura de résistance à l'Ombre · rang 2","Bouclier sacré · rang 2","Sceau d'autorité · rang 3"]},
-42:{n:["Épuration"],r:["Sceau de piété · rang 6","Éclair lumineux · rang 4","Sceau de fureur · rang 5","Bénédiction de puissance · rang 5","Sceau du Croisé · rang 5"]},
+42:{n:["Épuration"],r:["Bouclier sacré · talent","Sceau de piété · rang 6","Éclair lumineux · rang 4","Sceau de fureur · rang 5","Bénédiction de puissance · rang 5","Sceau du Croisé · rang 5"]},
 44:{n:["Marteau de courroux"],r:["Bénédiction de sagesse · rang 4","Exorcisme · rang 4","Aura de résistance au Givre · rang 2","Frappe sacrée · rang 6"]},
 46:{n:["Bénédiction de sacrifice"],r:["Lumière sacrée · rang 7","Aura de vindicte · rang 4"]},
 48:{n:[],r:["Rédemption · rang 4","Horion sacré · rang 3","Sceau de sagesse · rang 2","Aura de résistance au Feu · rang 2"]},
@@ -256,15 +256,12 @@ function talentForLevel(spec,level){
  return {name:row[2],rank:rankText,range:row[0]===row[1]?"Niveau "+row[0]:"Niveaux "+row[0]+"–"+row[1]};
 }
 function renderProgress(faction,race,spec,lvl){
- const milestone=progressMilestones.find(m=>m.level===lvl);
  const quests=classQuestRoutes[faction][race];
+ const previousIndex=quests.reduce((found,q,i)=>q.level<lvl?i:found,-1);
  const currentIndex=quests.findIndex(q=>q.level===lvl);
- const questIndexes=[];
- if(currentIndex>=0)questIndexes.push(currentIndex);
  const nextIndex=quests.findIndex(q=>q.level>lvl);
- if(nextIndex>=0)questIndexes.push(nextIndex);
+ const questIndexes=[previousIndex,currentIndex,nextIndex].filter((index,i,all)=>index>=0&&all.indexOf(index)===i);
  const talent=talentForLevel(spec,lvl);
- const milestoneHtml=milestone?'<div class="progress-card"><span class="pill new">Niveau '+milestone.level+'</span><strong>'+milestone.title+'</strong></div>':'';
  const talentIcons={
   "Bénédiction":"spell_holy_greaterblessingofsanctuary",
   "Redoute":"ability_defend",
@@ -286,7 +283,7 @@ function renderProgress(faction,race,spec,lvl){
  const talentKey=talent?Object.keys(talentIcons).find(k=>talent.name.startsWith(k)):null;
  const talentHtml=talent?'<div class="progress-card talent-card"><div class="talent-line"><img src="https://wow.zamimg.com/images/wow/icons/large/'+(talentIcons[talentKey]||"spell_holy_holybolt")+'.jpg" alt=""><strong>'+talent.name+'</strong><span class="pill rank">'+talent.rank+'</span></div></div>':'';
  const questList=questIndexes.map(i=>{const q=quests[i];return '<div class="quest-row"><span class="quest-level">Niv. '+q.level+'</span><div><strong>'+q.title+'</strong><div class="small">'+q.where+'</div><p>'+q.detail+'</p></div></div>';}).join("");
- $("milestones").innerHTML=(milestoneHtml?'<h3>Palier de progression</h3>'+milestoneHtml:'')+(talentHtml?'<h3>Talent à dépenser</h3>'+talentHtml:'')+'<h3>Quêtes de classe · '+(faction==="alliance"?"Alliance":"Horde")+'</h3>'+questList;
+ $("milestones").innerHTML=(talentHtml?'<h3>Talent à dépenser</h3>'+talentHtml:'')+'<h3>Quêtes de classe · '+(faction==="alliance"?"Alliance":"Horde")+'</h3>'+questList;
 }
 
 const raceChoices={
@@ -313,7 +310,7 @@ function render(){
    {name:"Sceau de fureur",level:10,icon:"spell_holy_sealofwrath",note:"Maintenir pendant le tanking"},
    {name:"Jugement",level:4,icon:"spell_holy_righteousfury",note:"Déclencher le sceau"},
    {name:"Consécration",level:20,icon:"spell_holy_innerfire",note:"Si le mana le permet"},
-   {name:"Bouclier sacré",level:30,icon:"spell_holy_blessingofprotection",note:"Si le talent est appris",talent:true},
+   {name:"Bouclier sacré",level:42,icon:"spell_holy_blessingofprotection",note:"Talent appris au niveau 42",talent:true},
    {name:"Frappe sacrée",level:6,icon:"classicon_paladin",note:"Dès que disponible"},
    {name:"Marteau de courroux",level:44,icon:"ability_thunderclap",note:"Cible à 20 % de vie ou moins"},
    {name:"Colère divine",level:50,icon:"spell_holy_excorcism",note:"Contre démons et morts-vivants"}
